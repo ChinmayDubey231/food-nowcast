@@ -1,13 +1,16 @@
-// SAMPLE DATA for the Data health page. Replace with the pipeline's output.
+// SAMPLE DATA for the Data health page. With FOODPULSE_DATA=pipeline the page is built from
+// pipeline-data/ instead, by src/lib/pipeline/data-health.ts, in the same shape.
 
-export type SourceStatus = "up" | "late" | "standby";
+export type SourceStatus = "up" | "late" | "down" | "standby";
 export type DayStatus = "complete" | "partial" | "missing" | "none";
 
 export type DataHealthData = {
   summary: string;
   lastIngest: string;
-  /** First day on the 30-day strips (the last is today). */
+  /** First day on the 30-day strips. */
   stripStart: string;
+  /** The label under the strips' last day. */
+  stripEnd: string;
   sources: {
     name: string;
     detail: string;
@@ -16,8 +19,9 @@ export type DataHealthData = {
     days: DayStatus[];
     coverage: string;
   }[];
-  /** "DoCA centres reporting each day" chart, 600 x 164. Bars stand on y = 160. */
+  /** The chart under the strips, 600 x 164. Bars stand on y = 160. A day with no record has no bar. */
   centres: {
+    title: string;
     note: string;
     total: string;
     start: string;
@@ -37,6 +41,7 @@ export const dataHealth: DataHealthData = {
   summary: "3 of 4 sources up. Agmarknet is running late.",
   lastIngest: "13 Dec 2026, 10:04 PM IST",
   stripStart: "14 Nov",
+  stripEnd: "Today",
 
   sources: [
     {
@@ -70,6 +75,7 @@ export const dataHealth: DataHealthData = {
   ],
 
   centres: {
+    title: "DoCA centres reporting each day",
     note: "Out of 566. The ingest job fails if rows drop by more than half.",
     total: "566",
     start: "14 Nov",
