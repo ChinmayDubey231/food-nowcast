@@ -1,0 +1,1524 @@
+{
+  "schema_version": 1,
+  "cpi_base": "2024=100",
+  "items": [
+    {
+      "slug": "rice",
+      "name": "Rice",
+      "group": "cereals",
+      "weight_in_food_pct": 5.7887,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "wheat",
+      "name": "Wheat",
+      "group": "cereals",
+      "weight_in_food_pct": 2.207,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "jowar",
+      "name": "Jowar",
+      "group": "cereals",
+      "weight_in_food_pct": 0.1789,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "ragi",
+      "name": "Ragi",
+      "group": "cereals",
+      "weight_in_food_pct": 0.0859,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "bajra",
+      "name": "Bajra",
+      "group": "cereals",
+      "weight_in_food_pct": 0.1308,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "maize",
+      "name": "Maize",
+      "group": "cereals",
+      "weight_in_food_pct": 0.1049,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "small-millets",
+      "name": "Small millets",
+      "group": "cereals",
+      "weight_in_food_pct": 0.0181,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "barley",
+      "name": "Barley",
+      "group": "cereals",
+      "weight_in_food_pct": 0.0153,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "other-cereals",
+      "name": "Other cereals",
+      "group": "cereals",
+      "weight_in_food_pct": 0.0872,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "other-wheat-products",
+      "name": "Other wheat products",
+      "group": "cereals",
+      "weight_in_food_pct": 0.0188,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "rice-pds",
+      "name": "Rice (PDS)",
+      "group": "cereals",
+      "weight_in_food_pct": 0.058,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "wheat-pds",
+      "name": "Wheat (PDS)",
+      "group": "cereals",
+      "weight_in_food_pct": 0.001,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "wheat-atta",
+      "name": "Wheat atta",
+      "group": "cereals",
+      "weight_in_food_pct": 2.2042,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "maida",
+      "name": "Maida",
+      "group": "cereals",
+      "weight_in_food_pct": 0.125,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "wheat-atta-pds",
+      "name": "Wheat atta (PDS)",
+      "group": "cereals",
+      "weight_in_food_pct": 0.0061,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "biscuits",
+      "name": "Biscuits",
+      "group": "cereals",
+      "weight_in_food_pct": 2.1227,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "chips",
+      "name": "Chips, nachos, puffs and wafers",
+      "group": "cereals",
+      "weight_in_food_pct": 0.928,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "cake-pastry",
+      "name": "Cake and pastry",
+      "group": "cereals",
+      "weight_in_food_pct": 0.6087,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "bread",
+      "name": "Bread",
+      "group": "cereals",
+      "weight_in_food_pct": 0.5954,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "breakfast-cereals",
+      "name": "Breakfast cereals",
+      "group": "cereals",
+      "weight_in_food_pct": 0.2591,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "muri",
+      "name": "Muri",
+      "group": "cereals",
+      "weight_in_food_pct": 0.2528,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "other-rice-products",
+      "name": "Other rice products",
+      "group": "cereals",
+      "weight_in_food_pct": 0.0484,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "noodles",
+      "name": "Noodles",
+      "group": "cereals",
+      "weight_in_food_pct": 0.6615,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "vermicelli",
+      "name": "Vermicelli (sewai)",
+      "group": "cereals",
+      "weight_in_food_pct": 0.0886,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "suji",
+      "name": "Suji (rawa)",
+      "group": "cereals",
+      "weight_in_food_pct": 0.2579,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "chidwa",
+      "name": "Chidwa",
+      "group": "cereals",
+      "weight_in_food_pct": 0.243,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "chicken",
+      "name": "Chicken",
+      "group": "meat",
+      "weight_in_food_pct": 4.5292,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "mutton",
+      "name": "Goat meat (mutton)",
+      "group": "meat",
+      "weight_in_food_pct": 1.9624,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "beef-buffalo",
+      "name": "Beef and buffalo meat",
+      "group": "meat",
+      "weight_in_food_pct": 0.5263,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "pork",
+      "name": "Pork",
+      "group": "meat",
+      "weight_in_food_pct": 0.1674,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "other-meat",
+      "name": "Other meat (birds, crab, oyster)",
+      "group": "meat",
+      "weight_in_food_pct": 0.048,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "fish-prawn",
+      "name": "Fish and prawn",
+      "group": "fish",
+      "weight_in_food_pct": 2.9396,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "milk",
+      "name": "Milk",
+      "group": "milk",
+      "weight_in_food_pct": 15.1108,
+      "retail_unit": "litre",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "milk-powder",
+      "name": "Condensed or powdered milk",
+      "group": "milk",
+      "weight_in_food_pct": 0.1368,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "paneer",
+      "name": "Paneer",
+      "group": "milk",
+      "weight_in_food_pct": 0.7639,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "cheese",
+      "name": "Cheese",
+      "group": "milk",
+      "weight_in_food_pct": 0.008,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "curd",
+      "name": "Curd (yogurt)",
+      "group": "milk",
+      "weight_in_food_pct": 0.7212,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "buttermilk",
+      "name": "Buttermilk",
+      "group": "milk",
+      "weight_in_food_pct": 0.1377,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "lassi",
+      "name": "Lassi",
+      "group": "milk",
+      "weight_in_food_pct": 0.1119,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "tea-cups",
+      "name": "Tea (cups)",
+      "group": "milk",
+      "weight_in_food_pct": 1.5586,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "milk-sweets",
+      "name": "Milk-based sweets",
+      "group": "milk",
+      "weight_in_food_pct": 0.8215,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "coffee-cups",
+      "name": "Coffee (cups)",
+      "group": "milk",
+      "weight_in_food_pct": 0.1263,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "eggs",
+      "name": "Eggs",
+      "group": "eggs",
+      "weight_in_food_pct": 1.42,
+      "retail_unit": "dozen",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "other-milk-products",
+      "name": "Other milk products",
+      "group": "milk",
+      "weight_in_food_pct": 0.0223,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "refined-oil",
+      "name": "Refined oil",
+      "group": "oils-fats",
+      "weight_in_food_pct": 3.0105,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "mustard-oil",
+      "name": "Mustard oil",
+      "group": "oils-fats",
+      "weight_in_food_pct": 2.7619,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "groundnut-oil",
+      "name": "Groundnut oil",
+      "group": "oils-fats",
+      "weight_in_food_pct": 0.2409,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "coconut-oil",
+      "name": "Coconut oil",
+      "group": "oils-fats",
+      "weight_in_food_pct": 0.1664,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "edible-oil",
+      "name": "Edible oil",
+      "group": "oils-fats",
+      "weight_in_food_pct": 0.0381,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "edible-oil-pds",
+      "name": "Edible oil (PDS)",
+      "group": "oils-fats",
+      "weight_in_food_pct": 0.0641,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "ghee",
+      "name": "Ghee",
+      "group": "oils-fats",
+      "weight_in_food_pct": 1.4895,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "butter",
+      "name": "Butter",
+      "group": "oils-fats",
+      "weight_in_food_pct": 0.092,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "vanaspati",
+      "name": "Vanaspati and margarine",
+      "group": "oils-fats",
+      "weight_in_food_pct": 0.0235,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "banana",
+      "name": "Banana",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 1.3383,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "mango",
+      "name": "Mango",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.8812,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "green-coconut",
+      "name": "Green coconut",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.3944,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "coconut",
+      "name": "Coconut",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.5553,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "papaya",
+      "name": "Papaya",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.3151,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "guava",
+      "name": "Guava",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.2905,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "pineapple",
+      "name": "Pineapple",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.041,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "fig",
+      "name": "Fig (anjeer)",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.0146,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "orange-sweet-lime",
+      "name": "Orange and sweet lime",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.4148,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "lemon",
+      "name": "Lemon",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.3931,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "apple",
+      "name": "Apple",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 1.6146,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "litchi",
+      "name": "Litchi",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.0292,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "pear",
+      "name": "Pear (nashpati)",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.014,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "apricot",
+      "name": "Apricot",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.0032,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "berries",
+      "name": "Berries",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.0072,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "grapes",
+      "name": "Grapes",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.4526,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "watermelon",
+      "name": "Watermelon",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.3725,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "kharbooza",
+      "name": "Kharbooza (muskmelon)",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.0937,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "singara",
+      "name": "Singara",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.0262,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "other-fresh-fruits",
+      "name": "Other fresh fruits",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.1728,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "dates",
+      "name": "Dates",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.4012,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "raisins",
+      "name": "Raisins (kishmish and monacca)",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.4714,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "copra",
+      "name": "Copra",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.2455,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "other-dry-fruits",
+      "name": "Other dry fruits",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.0367,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "groundnut",
+      "name": "Groundnut",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.9122,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "cashew",
+      "name": "Cashew nut",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.5083,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "other-nuts",
+      "name": "Other nuts",
+      "group": "fruits-nuts",
+      "weight_in_food_pct": 0.6436,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "cauliflower",
+      "name": "Cauliflower",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.67,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "cabbage",
+      "name": "Cabbage",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.4366,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "leafy-vegetables",
+      "name": "Palak and other leafy vegetables",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.8863,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "tomato",
+      "name": "Tomato",
+      "group": "vegetables",
+      "weight_in_food_pct": 1.4264,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "ladys-finger",
+      "name": "Lady's finger (bhindi)",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.7153,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "brinjal",
+      "name": "Brinjal",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.8373,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "green-chillies",
+      "name": "Green chillies",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.684,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "gourd-pumpkin",
+      "name": "Gourd and pumpkin",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.585,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "parwal-kundru",
+      "name": "Parwal and kundru",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.355,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "beans",
+      "name": "Beans and barbati",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.4698,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "green-peas",
+      "name": "Green peas",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.3607,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "onion",
+      "name": "Onion",
+      "group": "vegetables",
+      "weight_in_food_pct": 2.0144,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "garlic",
+      "name": "Garlic",
+      "group": "vegetables",
+      "weight_in_food_pct": 1.0749,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "carrot",
+      "name": "Carrot",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.3501,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "radish",
+      "name": "Radish",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.1887,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "jackfruit",
+      "name": "Jackfruit",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.0266,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "other-vegetables",
+      "name": "Other vegetables",
+      "group": "vegetables",
+      "weight_in_food_pct": 1.3785,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "potato",
+      "name": "Potato",
+      "group": "vegetables",
+      "weight_in_food_pct": 2.1708,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "tur-dal",
+      "name": "Tur dal",
+      "group": "pulses",
+      "weight_in_food_pct": 1.5336,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "moong-dal",
+      "name": "Moong dal",
+      "group": "pulses",
+      "weight_in_food_pct": 0.6868,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "urad-dal",
+      "name": "Urad dal",
+      "group": "pulses",
+      "weight_in_food_pct": 0.53,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "masoor-dal",
+      "name": "Masoor dal",
+      "group": "pulses",
+      "weight_in_food_pct": 0.5839,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "chana-dal",
+      "name": "Chana dal",
+      "group": "pulses",
+      "weight_in_food_pct": 0.3308,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "chana-whole",
+      "name": "Chana (whole)",
+      "group": "pulses",
+      "weight_in_food_pct": 0.2546,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "peas-chickpeas",
+      "name": "Dry peas and chickpeas",
+      "group": "pulses",
+      "weight_in_food_pct": 0.1484,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "other-pulses",
+      "name": "Other pulses",
+      "group": "pulses",
+      "weight_in_food_pct": 0.1361,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "pulses-pds",
+      "name": "Pulses (PDS)",
+      "group": "pulses",
+      "weight_in_food_pct": 0.0362,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "besan",
+      "name": "Besan and gram products",
+      "group": "pulses",
+      "weight_in_food_pct": 0.3562,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "pickles",
+      "name": "Pickles",
+      "group": "vegetables",
+      "weight_in_food_pct": 0.2468,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "other-pulse-products",
+      "name": "Other pulse products",
+      "group": "pulses",
+      "weight_in_food_pct": 0.132,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "sugar",
+      "name": "Sugar",
+      "group": "sugar",
+      "weight_in_food_pct": 1.4279,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "jaggery",
+      "name": "Jaggery (gur)",
+      "group": "sugar",
+      "weight_in_food_pct": 0.2328,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "sugar-pds",
+      "name": "Sugar (PDS)",
+      "group": "sugar",
+      "weight_in_food_pct": 0.0502,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "jam-jelly",
+      "name": "Jam and jelly",
+      "group": "sugar",
+      "weight_in_food_pct": 0.0342,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "honey",
+      "name": "Honey",
+      "group": "sugar",
+      "weight_in_food_pct": 0.0357,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "chocolates",
+      "name": "Chocolates",
+      "group": "sugar",
+      "weight_in_food_pct": 0.608,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "ice-cream",
+      "name": "Ice cream",
+      "group": "sugar",
+      "weight_in_food_pct": 0.8517,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "other-sweets",
+      "name": "Other sweets (not milk-based)",
+      "group": "sugar",
+      "weight_in_food_pct": 0.8215,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "candy-misri",
+      "name": "Candy and misri",
+      "group": "sugar",
+      "weight_in_food_pct": 0.0201,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "other-served-processed-food",
+      "name": "Other served processed food",
+      "group": "other-food",
+      "weight_in_food_pct": 0.579,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "other-packaged-processed-food",
+      "name": "Other packaged processed food",
+      "group": "other-food",
+      "weight_in_food_pct": 0.348,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "baby-food",
+      "name": "Baby food",
+      "group": "other-food",
+      "weight_in_food_pct": 0.3589,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "salt",
+      "name": "Salt",
+      "group": "other-food",
+      "weight_in_food_pct": 0.2366,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "sauces",
+      "name": "Sauces and mayonnaise",
+      "group": "other-food",
+      "weight_in_food_pct": 0.0342,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "salt-pds",
+      "name": "Salt (PDS)",
+      "group": "other-food",
+      "weight_in_food_pct": 0.001,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "dry-chillies",
+      "name": "Dry chillies",
+      "group": "spices",
+      "weight_in_food_pct": 1.1645,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "cumin",
+      "name": "Cumin (jeera)",
+      "group": "spices",
+      "weight_in_food_pct": 1.051,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "coriander",
+      "name": "Coriander (dhania)",
+      "group": "spices",
+      "weight_in_food_pct": 0.8583,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "ginger",
+      "name": "Ginger",
+      "group": "spices",
+      "weight_in_food_pct": 0.735,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "turmeric",
+      "name": "Turmeric",
+      "group": "spices",
+      "weight_in_food_pct": 0.7519,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "curry-powder",
+      "name": "Curry powder",
+      "group": "spices",
+      "weight_in_food_pct": 0.4911,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "black-pepper",
+      "name": "Black pepper",
+      "group": "spices",
+      "weight_in_food_pct": 0.3307,
+      "retail_unit": "kg",
+      "feeds": {
+        "retail": true,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "tamarind",
+      "name": "Tamarind",
+      "group": "spices",
+      "weight_in_food_pct": 0.1762,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": true
+      }
+    },
+    {
+      "slug": "oilseeds",
+      "name": "Oilseeds",
+      "group": "spices",
+      "weight_in_food_pct": 0.1852,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "poppy-seeds",
+      "name": "Poppy seeds",
+      "group": "spices",
+      "weight_in_food_pct": 0.0784,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "other-spices",
+      "name": "Other spices",
+      "group": "spices",
+      "weight_in_food_pct": 0.7173,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "namkeen",
+      "name": "Papad, bhujia and namkeen",
+      "group": "other-food",
+      "weight_in_food_pct": 1.3662,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    },
+    {
+      "slug": "health-supplements",
+      "name": "Health supplements",
+      "group": "other-food",
+      "weight_in_food_pct": 0.1105,
+      "retail_unit": null,
+      "feeds": {
+        "retail": false,
+        "mandi": false
+      }
+    }
+  ]
+}
