@@ -87,7 +87,7 @@ class _Check:
         if isinstance(v, bool) or not isinstance(v, (int, float)):
             self.err(where, f"expected a number{' or null' if nullable else ''}, got {_kind(v)}")
             return None
-        if not math.isfinite(v):
+        if not _finite(v):
             self.err(where, "expected a finite number")
             return None
         if minimum is not None and v < minimum:
@@ -97,7 +97,7 @@ class _Check:
     def integer(self, where, v, nullable=False, minimum=None):
         if v is None and nullable:
             return None
-        if isinstance(v, bool) or not isinstance(v, int):
+        if isinstance(v, bool) or not isinstance(v, int) or not _finite(v):
             self.err(where, f"expected a whole number{' or null' if nullable else ''}, got {_kind(v)}")
             return None
         if minimum is not None and v < minimum:
@@ -163,13 +163,16 @@ class _Check:
         return None
 
     def unique(self, where, values, what):
+        """Report repeated values, as the site's checks do: a list or an object never counts as
+        a repeat (each one is reported where it stands), and true is not the same as 1."""
         seen = set()
         for v in values:
-            if v is None:
+            if v is None or isinstance(v, (list, dict)):
                 continue
-            if v in seen:
+            key = (isinstance(v, bool), v)
+            if key in seen:
                 self.err(where, f"{what} {v!r} appears more than once")
-            seen.add(v)
+            seen.add(key)
 
 
 def _kind(v) -> str:
@@ -186,6 +189,20 @@ def _kind(v) -> str:
     if isinstance(v, dict):
         return "an object"
     return type(v).__name__
+
+
+def _finite(v) -> bool:
+    """Whether a number is finite. A whole number too big for a float isn't: the site's checks
+    read it as Infinity."""
+    try:
+        return math.isfinite(v)
+    except OverflowError:
+        return False
+
+
+def _list(v) -> list:
+    """v if it's a list, else an empty list (the file's own check has already reported it)."""
+    return v if isinstance(v, list) else []
 
 
 # ---- one checker per kind of file -------------------------------------------------------------
@@ -473,10 +490,11 @@ def _against_items(c: _Check, kind: str, d: dict, items: dict[str, dict]) -> Non
             c.err(where, f"{slug!r} is not an item in items.json")
 
     if kind == "nowcast":
-        rows = [it for it in d.get("items", []) if isinstance(it, dict)]
+        rows = [it for it in _list(d.get("items")) if isinstance(it, dict)]
         for i, it in enumerate(rows):
             known(f"items[{i}].slug", it.get("slug"))
-        missing = [s for s in items if s not in {it.get("slug") for it in rows}]
+        present = {it.get("slug") for it in rows if isinstance(it.get("slug"), str)}
+        missing = [s for s in items if s not in present]
         if missing:
             shown = ", ".join(missing[:5]) + (f" and {len(missing) - 5} more" if len(missing) > 5 else "")
             c.err("items", f"every item in items.json must appear; missing {shown}")
@@ -487,14 +505,14 @@ def _against_items(c: _Check, kind: str, d: dict, items: dict[str, dict]) -> Non
             if abs(total - mom) > SUM_TOLERANCE:
                 c.err("items", f"contribution_pp adds up to {total:.4f}, but food.mom_pct is {mom}")
     elif kind == "official":
-        for i, m in enumerate(d.get("months", [])):
+        for i, m in enumerate(_list(d.get("months"))):
             for part in ("provisional", "final"):
                 rel = m.get(part) if isinstance(m, dict) else None
                 if isinstance(rel, dict) and isinstance(rel.get("items_mom_pct"), dict):
                     for slug in rel["items_mom_pct"]:
                         known(f"months[{i}].{part}.items_mom_pct", slug)
     elif kind == "backtest":
-        for i, it in enumerate(d.get("items", [])):
+        for i, it in enumerate(_list(d.get("items"))):
             if isinstance(it, dict):
                 known(f"items[{i}].slug", it.get("slug"))
     elif kind == "prices":
@@ -502,7 +520,7 @@ def _against_items(c: _Check, kind: str, d: dict, items: dict[str, dict]) -> Non
 
 
 def _is_num(x) -> bool:
-    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and _finite(x)
 
 
 # ---- public ------------------------------------------------------------------------------------
@@ -593,7 +611,8 @@ def check_folder(data_dir: Path) -> tuple[list[str], int]:
                 errors.append(f"ledger.json: runs[{i}].file: {f} is not in pipeline-data/")
     health = loaded.get("health.json")
     if isinstance(health, dict) and isinstance(health.get("sources"), list):
-        ids = {s.get("id") for s in health["sources"] if isinstance(s, dict)}
+        ids = {s.get("id") for s in health["sources"]
+               if isinstance(s, dict) and isinstance(s.get("id"), str)}
         for rel, data in loaded.items():
             if kind_of(rel) == "nowcast" and isinstance(data, dict) and isinstance(data.get("sources"), list):
                 for s in data["sources"]:

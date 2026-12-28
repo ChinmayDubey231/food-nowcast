@@ -31,7 +31,12 @@ const toneClass: Record<Tone, string> = {
   muted: "text-subtext-color",
 };
 
-/** One figure with a label above and a change line below. */
+/**
+ * One figure with a label above and a change line below. The figure steps down a size when the
+ * card is narrow (four cards to a row on a tablet, two on the smallest phones), so the longest one,
+ * an 11-character mandi price such as "₹72,533/qtl", still fits: it is 182px wide in text-metric
+ * and 122px in text-heading-2.
+ */
 export function StatCard({
   label,
   value,
@@ -44,9 +49,13 @@ export function StatCard({
   tone?: Tone;
 }) {
   return (
-    <div className="flex flex-col items-start gap-1.5 rounded-2xl border border-solid border-neutral-border bg-card px-5 py-4 mobile:px-3.5">
+    <div className="@container flex flex-col items-start gap-1.5 rounded-2xl border border-solid border-neutral-border bg-card px-5 py-4 mobile:px-3.5">
       <span className="text-body text-subtext-color">{label}</span>
-      <span className="text-metric text-default-font mobile:text-heading-2">{value}</span>
+      {/* The phone size holds only from 124px, where text-heading-3 takes over: mobile: rules come
+          after container rules in the CSS, so an unlimited one would win over it. */}
+      <span className="text-metric text-default-font mobile:@min-[124px]:text-heading-2 @max-[186px]:text-heading-2 @max-[124px]:text-heading-3">
+        {value}
+      </span>
       <span className={cn("text-body-bold", toneClass[tone])}>{change}</span>
     </div>
   );

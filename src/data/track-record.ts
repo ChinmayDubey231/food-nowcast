@@ -1,4 +1,5 @@
-// SAMPLE DATA for the Track record page. Replace with the pipeline's output.
+// SAMPLE DATA for the Track record page. With FOODPULSE_DATA=pipeline the page is built from
+// pipeline-data/ instead, by src/lib/pipeline/track-record.ts, in the same shape.
 // Chart points are in the chart's own coordinates (760 x 250).
 
 export type TrackRecordData = {
@@ -13,13 +14,20 @@ export type TrackRecordData = {
     official: string;
     miss: string;
     proof: string;
+    /** Where the proof links to, such as the commit on GitHub. */
+    proofHref?: string;
   }[];
   backtest: {
     year: string;
-    /** Chart: y-axis labels, and each month's official value and nowcast as y-coordinates. */
-    yLabels: { label: string; top: string }[];
+    /** Labels of the year tabs above the chart, oldest first. The one equal to year is shown selected. */
+    years: string[];
+    /**
+     * Chart: y-axis labels, top to bottom, each with a grid line at y (the zero line is drawn as the
+     * axis), and each month's official value and nowcast as y-coordinates.
+     */
+    yLabels: { label: string; top: string; y: number; zero?: boolean }[];
     months: { label: string; x: number; officialY: number; nowcastY: number }[];
-    /** Table, newest first. Misses are in percentage points. */
+    /** Table, newest first. Misses are in percentage points. Direction is "Right" or "Wrong". */
     rows: {
       month: string;
       nowcast: string;
@@ -33,6 +41,8 @@ export type TrackRecordData = {
   };
   /** Model behind the live nowcasts. */
   model: string;
+  /** True when the live table holds practice runs, which never count towards the score. */
+  practice?: boolean;
 };
 
 export const trackRecord: TrackRecordData = {
@@ -57,11 +67,12 @@ export const trackRecord: TrackRecordData = {
 
   backtest: {
     year: "2026",
+    years: ["2025", "2026", "Since 2013"],
     yLabels: [
-      { label: "+2%", top: "8%" },
-      { label: "+1%", top: "38%" },
-      { label: "0", top: "68%" },
-      { label: "−0.5%", top: "83%" },
+      { label: "+2%", top: "8%", y: 29 },
+      { label: "+1%", top: "38%", y: 105 },
+      { label: "0", top: "68%", y: 181, zero: true },
+      { label: "−0.5%", top: "83%", y: 218 },
     ],
     months: [
       { label: "Jan", x: 60, officialY: 212, nowcastY: 203 },

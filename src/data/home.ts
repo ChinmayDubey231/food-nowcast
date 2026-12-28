@@ -8,8 +8,8 @@ export type Tone = "up" | "down";
 /** A point in a chart's own coordinates. */
 export type Point = [x: number, y: number];
 
-/** One backtest month on a nowcast-vs-official chart, in the chart's own coordinates. */
-export type ChartMonth = { x: number; officialY: number; nowcastY: number };
+/** One past month on a nowcast-vs-official chart, in the chart's own coordinates. nowcastY is null for a month with no nowcast. */
+export type ChartMonth = { x: number; officialY: number; nowcastY: number | null };
 
 export type HomeData = {
   /** The month being nowcast, and the one before it. */
@@ -22,10 +22,12 @@ export type HomeData = {
   nowcast: string;
   likelyRange: string;
   yearOnYear: string;
-  retailCentres: string;
-  mandis: string;
+  /** Where the prices come from, in the intro: "estimated from daily prices <pricesFrom> before MoSPI publishes". */
+  pricesFrom: string;
   /** Time left until MoSPI publishes. */
   countdown: string;
+  /** The release time, as YYYY-MM-DDTHH:MM:SS+05:30, when the countdown should keep counting in the browser. Without it the countdown stays as written. */
+  countdownTo?: string;
   /** The day MoSPI publishes this month's official figure, as YYYY-MM-DD. Not shown on the page; used by /api/nowcast. */
   officialReleaseDate: string;
   /** Data sources the nowcast reads. Not shown on the page; used by /api/nowcast. */
@@ -41,8 +43,8 @@ export type HomeData = {
     needle: string;
     marker: Point;
   };
-  /** Small "Nowcast vs official" card in the hero. 400 x 150. */
-  heroChart: { months: ChartMonth[]; live: Point; predicted: string; official: string };
+  /** Small "Nowcast vs official" card in the hero. 400 x 150, with the zero line at zeroY. */
+  heroChart: { months: ChartMonth[]; live: Point; zeroY: number; predicted: string; official: string };
   /** Floating price cards beside the hero chart (desktop only). Sparklines are 100 x 20. */
   movers: { name: string; change: string; tone: Tone; spark: string }[];
   stats: {
@@ -52,17 +54,21 @@ export type HomeData = {
     note: string;
     noteTone: "muted" | "good";
   }[];
-  /** "Nowcast vs official CPI food" chart. 760 x 250. */
+  /** "Nowcast vs official CPI food" chart. 760 x 250. The shading under the official line stops 8 below the lowest grid line. */
   chart: {
     note: string;
+    /** Grid lines, top to bottom. The zero line is drawn darker. */
+    grid: { y: number; zero?: boolean }[];
     yLabels: { label: string; top: string }[];
     /** The last label is the live month and is shown in bold. */
     xLabels: string[];
     months: ChartMonth[];
     live: Point;
+    /** The legend for the current month's dot. Without it, "Live nowcast". */
+    liveLabel?: string;
   };
   /** "What moved" list. Width is the bar's share of the track, from the zero line. */
-  contributions: { label: string; value: string; tone: Tone; width: number }[];
+  contributions: { label: string; value: string; tone: Tone | "flat"; width: number }[];
 };
 
 /** Bars of one colour for a stat card. */
@@ -77,8 +83,7 @@ export const home: HomeData = {
   nowcast: "+0.62%",
   likelyRange: "+0.31% to +0.93%",
   yearOnYear: "3.4%",
-  retailCentres: "566",
-  mandis: "4,300+",
+  pricesFrom: "at 566 retail centres and 4,300+ mandis",
   countdown: "10d 07h 12m",
   officialReleaseDate: "2027-01-12",
   sources: ["DoCA retail prices", "Agmarknet mandi prices", "MoSPI CPI"],
@@ -112,6 +117,7 @@ export const home: HomeData = {
       { x: 354, officialY: 80, nowcastY: 86 },
     ],
     live: [388, 77],
+    zeroY: 103,
     predicted: "+0.41%",
     official: "+0.55%",
   },
@@ -168,6 +174,7 @@ export const home: HomeData = {
 
   chart: {
     note: "2026. Jan to Nov are backtest months; December is the first live nowcast.",
+    grid: [{ y: 32 }, { y: 112 }, { y: 192, zero: true }, { y: 232 }],
     yLabels: [
       { label: "+2%", top: "9%" },
       { label: "+1%", top: "41%" },

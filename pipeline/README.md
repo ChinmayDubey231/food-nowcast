@@ -212,7 +212,7 @@ The direction was right in 20 of 22 months. 20 of 22 fell inside an 80% range bu
 - **Mandi changes:** this month's daily files in `raw/mandi/` are set against last month's days, from the daily files and the archive's sampled days. A day in both counts once, from the daily file.
 - **Refusals:** a nowcast needs last month's official figures. It is refused for a month MoSPI has already released, and for a run whose last price day hasn't come yet. A file is never replaced once written.
 - **Fields always `null`:** `coverage.retail_centres` and `arrivals_vs_3y_avg_pct`, because the feeds have no centre counts or arrival quantities.
-- **Practice runs:** with `--practice`, the file goes to `practice/<month>-<run>.json` instead. It is made, checked and never replaced in the same way, but the site and the ledger never read it, so its month doesn't count as live. Practice runs start with December 2026: the month-end run on 1 January 2027 and the final run on 10 January, scored when MoSPI releases December on 12 January. December's early run is left out, because its day had passed and the daily mandi files start on 15 December.
+- **Practice runs:** with `--practice`, the file goes to `practice/<month>-<run>.json` instead. It is made, checked and never replaced in the same way, but the site and the ledger never read it, so its month doesn't count as live. Practice runs start with December 2026: the month-end run on 1 January 2027 and the final run on 10 January, scored when MoSPI releases December on 12 January. December's early run is left out, because its day had passed and the daily mandi files start on 15 December. The first live run is January 2027's early run on 16 January.
 
 ## Running on GitHub
 
@@ -229,7 +229,7 @@ Three GitHub Actions workflows in `.github/workflows/` run the pipeline. Each do
 
 - **Publishing takes two commits.** First the nowcast file is written, checked, committed and pushed. Then `ledger` adds that commit to `ledger.json`, which is committed and pushed in turn.
 - **Running it again is safe.** A nowcast already published isn't written again, and the ledger step changes nothing when the file is already in the ledger. So a run that failed between the two commits is finished by running it again.
-- **To switch it on:** set the variable `PIPELINE_NOWCASTS` to `practice` or `on`. With `practice`, each run writes `pipeline/practice/`, commits it as "Practice nowcast for ...", and skips the ledger. With `on`, runs are live. A month with a ledger entry counts as live on the site, so `on` waits for the first live nowcast.
+- **To switch it on:** set the variable `PIPELINE_NOWCASTS` to `practice` or `on`. With `practice`, each run writes `pipeline/practice/`, commits it as "Practice nowcast for ...", and skips the ledger. With `on`, runs are live. A month with a ledger entry counts as live on the site, so `on` waits for the first live nowcast: switch from `practice` to `on` after the final practice run on 10 January 2027, before January's early run on 16 January.
 
 **Monthly mandi history** (`mandi-history.yml`) runs at 11 AM IST on the 5th. It can also be started by hand.
 

@@ -1,6 +1,6 @@
 # FoodPulse hand-off
 
-Status on 14 Dec 2026. **Every figure on the site is sample data until 16 Mar 2027**, and the site says so: there is a "Sample" tag in the header and a disclaimer in the footer.
+Status on 14 Dec 2026. **Every figure on the site is sample data until 16 Jan 2027**, and the site says so: there is a "Sample" tag in the header and a disclaimer in the footer.
 
 For setup commands and the folder map, see [README.md](README.md).
 
@@ -51,13 +51,12 @@ Also served: `sitemap.xml`, `robots.txt`, favicon and app icons, the web manifes
 
 ## Still to do
 
-These five items are copied from README.md:
+These four items are copied from README.md:
 
-1. Swap the sample data for the pipeline's output. Every page reads its figures from `src/data/`: `home.ts`, `track-record.ts`, `drivers.ts`, `data-health.ts` and `items.ts`. The proposed format for the pipeline's output is in [PIPELINE-DATA.md](PIPELINE-DATA.md). It's a draft, and nothing reads it yet.
+1. Switch the site to the pipeline's output for the first live nowcast on 16 Jan 2027. The pages already read `pipeline-data/` when the site is built with `FOODPULSE_DATA=pipeline`. The code is in `src/lib/pipeline/` and the file format is in [PIPELINE-DATA.md](PIPELINE-DATA.md). Without it, every page reads the sample data in `src/data/`, which has only the Tomato item page. With pipeline data every item with a price feed gets a page, 72 of them now.
 2. The range tabs (6M / 12M / All, 30D / 60D / 1Y, 24 hours / 7 days / 30 days) and the Month and Item selects don't do anything yet. Wire them up once real data is in.
 3. The "On this page" list on the Method page isn't linked yet. Add `id`s to the sections and turn the list into links.
-4. Only the Tomato item page exists. Add the other items to `src/data/items.ts`.
-5. Set `NEXT_PUBLIC_SITE_URL` on Vercel once the address is final. It's used for the sitemap and OG tags.
+4. Set `NEXT_PUBLIC_SITE_URL` on Vercel once the address is final. It's used for the sitemap and OG tags.
 
 ## Adding Microsoft Clarity or Hotjar
 

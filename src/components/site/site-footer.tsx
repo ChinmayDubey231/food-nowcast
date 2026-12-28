@@ -23,7 +23,8 @@ export function SiteFooter() {
   return (
     <footer className="site-footer flex w-full max-w-[1280px] flex-col gap-8 rounded-[28px] bg-hero px-10 py-10 mobile:gap-6 mobile:rounded-[22px] mobile:px-5 mobile:py-7">
       <div className="flex w-full flex-wrap items-start gap-x-6 gap-y-8">
-        <div className="flex shrink-0 grow basis-[320px] flex-col items-start gap-4">
+        {/* Shrinks only when its row is narrower than 320px, as on the smallest phones. */}
+        <div className="flex shrink grow basis-[320px] flex-col items-start gap-4">
           <div className="flex items-center gap-2.5">
             <LogoMark />
             <span className="text-heading-3 text-white">{site.name}</span>

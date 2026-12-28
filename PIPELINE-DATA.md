@@ -1,6 +1,6 @@
 # FoodPulse pipeline data format (draft 2)
 
-This document lists the files the nowcast pipeline writes and the website reads. It is a draft. Nothing in the site reads these files yet. Today every page reads hand-written sample data from `src/data/*.ts`.
+This document lists the files the nowcast pipeline writes and the website reads. It is a draft. The site reads these files only when it is built with `FOODPULSE_DATA=pipeline`. By default every page reads hand-written sample data from `src/data/*.ts`, and the site stays on sample data until the first live nowcast on 16 Jan 2027.
 
 The values in the examples are the site's current sample figures. Where the site has no matching figure, the value is made up. The lists in the examples are shortened.
 
@@ -440,7 +440,7 @@ None of this goes in the files:
 
 The site's text commits the pipeline to these. The pipeline has to do them, or the text has to change.
 
-- Nowcasts run at 9 AM IST on the 16th (days 1–15), the 1st (the full month) and the 10th (with late reports). The Method page gives a time only for the 16th so far. See [Site changes still to make](#site-changes-still-to-make).
+- Nowcasts run at 9 AM IST on the 16th (days 1–15), the 1st (the full month) and the 10th (with late reports). The Method page gives that time for all three.
 - Every nowcast is committed to GitHub before MoSPI's 4 PM release on the 12th.
 - Scores use MoSPI's first, provisional figure.
 - The ingest job fails if rows drop by more than half.
@@ -466,26 +466,26 @@ These were decided on 14 Dec 2026.
 
 ## Site changes still to make
 
-These decisions mean the site needs changes. None of them have been made.
+These decisions mean the site needs changes. All of them were made on 22 Dec 2026. Changes to the figures on a page show only when the site reads `pipeline-data/` (`FOODPULSE_DATA=pipeline`). Until the first live nowcast the site shows sample data, which keeps the old figures.
 
-- **Method page, How it works:** say the likely range is an 80% interval.
-- **Method page, "When nowcasts are made" table:** add 9 AM IST to the month-end (1st) and final (10th) rows.
-- **Data health page:** show the `down` status with its own label and colour. In `src/data/data-health.ts`, `SourceStatus` allows only `up`, `late` and `standby`.
-- **Home:** draw the hero trace from real prices once the site reads `pipeline-data/`. Until then it stays as it is.
+- **Method page, How it works:** say the likely range is an 80% interval. **Made:** in step 5.
+- **Method page, "When nowcasts are made" table:** add 9 AM IST to the month-end (1st) and final (10th) rows. **Made.**
+- **Data health page:** show the `down` status with its own label and colour. In `src/data/data-health.ts`, `SourceStatus` allows only `up`, `late` and `standby`. **Made:** `SourceStatus` has `down`, shown as a red "Down" pill, and the summary names the sources that are down. Since 24 Dec 2026 the summary banner also turns red when a source is down.
+- **Home:** draw the hero trace from real prices once the site reads `pipeline-data/`. Until then it stays as it is. **Made:** each DoCA item's daily price against its own average over the days shown, averaged with the items' food weights.
 
 These follow from the retail decision of 15 Dec 2026: the pipeline reads DoCA's daily all-India averages, which have no centre counts.
 
-- **Method page, How it works:** "For each commodity, take the median across reporting centres" no longer holds. DoCA's all-India average is used as it is.
-- **Method page, sources table:** "Daily retail prices of 38 food items from 566 centres". DoCA's daily report has 42 commodities, of which the pipeline uses 37 for 35 items.
-- **Data health page:** the "DoCA centres reporting each day" panel ("Out of 566. The ingest job fails if rows drop by more than half.") and the DoCA line's "548 of 566 centres" have no data behind them.
-- **Home:** the "Price centres reporting today" stat (548 of 566) has no data behind it. The intro's "566 retail centres" comes from the nowcast's `coverage.retail_centres`, which is always `null` (settled with the model in Step 6).
-- **Item pages:** the daily prices note says "All-India median, rupees per kg". The retail line is now an all-India average, and its unit is the item's `retail_unit`: eggs are per dozen and milk per litre.
+- **Method page, How it works:** "For each commodity, take the median across reporting centres" no longer holds. DoCA's all-India average is used as it is. **Made:** in step 2.
+- **Method page, sources table:** "Daily retail prices of 38 food items from 566 centres". DoCA's daily report has 42 commodities, of which the pipeline uses 37 for 35 items. **Made:** "Daily all-India average retail prices of 42 commodities, 37 of them used for 35 items".
+- **Data health page:** the "DoCA centres reporting each day" panel ("Out of 566. The ingest job fails if rows drop by more than half.") and the DoCA line's "548 of 566 centres" have no data behind them. **Made:** the panel is now "Items priced each day": the items with a retail or mandi price, out of the 72 with a feed. Each source's line says when it was last checked.
+- **Home:** the "Price centres reporting today" stat (548 of 566) has no data behind it. The intro's "566 retail centres" comes from the nowcast's `coverage.retail_centres`, which is always `null` (settled with the model in Step 6). **Made:** the stat is now "Items priced" on the latest day, out of the 72 with a feed. The intro reads "of 55 food items from 1,416 mandis and DoCA": the items the nowcast didn't fill in with the seasonal model, and `coverage.mandis`.
+- **Item pages:** the daily prices note says "All-India median, rupees per kg". The retail line is now an all-India average, and its unit is the item's `retail_unit`: eggs are per dozen and milk per litre. **Made:** the note names each feed and its unit, for example "DoCA's all-India average retail price, rupees per dozen."
 
 These follow from the model decisions of 21 Dec 2026 (Step 6): there is no retail price history, mandi changes are measured market by market, and January 2025 is left out of training.
 
-- **Method page, How it works, step 3:** "One ridge regression per covered item links its retail change, mandi change and arrivals" no longer holds. The ridge regression uses the mandi change, measured market by market, and the item's own index change the month before, with a dummy for each calendar month. The feeds have no arrivals, and retail prices have no history to train on.
-- **Method page, How it works:** add that items with a DoCA price but no mandi feed, such as milk, take their retail price change as it is, and that in the backtest they use the seasonal average, because there are no past retail prices.
-- **Method page, CPI base change:** "Item models are trained on the long old-series history from 2013 to 2024" should say from 2014 to the latest month, on both series, leaving out January 2025.
-- **Method page, Model changes table:** the ridge-v1 row should add "retail change for items with only a retail feed".
-- **Drivers and item pages:** an item's `method` can now be `retail`.
-- **Method page, How it works, "Fill in items without daily prices":** "use the average change for that calendar month over the last 3 years" no longer holds. Those items now use a ridge regression on their own index change the month before, with a dummy for each calendar month, so a run of rises or falls carries over. The 3-year average is used only until an item has 36 months to fit on. The Model changes table's ridge-v1 row, "seasonal average for uncovered items", needs the same change. (Decided 21 Dec 2026, after the chicken source search found no usable price.)
+- **Method page, How it works, step 3:** "One ridge regression per covered item links its retail change, mandi change and arrivals" no longer holds. The ridge regression uses the mandi change, measured market by market, and the item's own index change the month before, with a dummy for each calendar month. The feeds have no arrivals, and retail prices have no history to train on. **Made.**
+- **Method page, How it works:** add that items with a DoCA price but no mandi feed, such as milk, take their retail price change as it is, and that in the backtest they use the seasonal average, because there are no past retail prices. **Made:** in step 3.
+- **Method page, CPI base change:** "Item models are trained on the long old-series history from 2013 to 2024" should say from 2014 to the latest month, on both series, leaving out January 2025. **Made.**
+- **Method page, Model changes table:** the ridge-v1 row should add "retail change for items with only a retail feed". **Made.**
+- **Drivers and item pages:** an item's `method` can now be `retail`. **Made:** nothing needed changing. No page shows an item's method, and the site's file checks accept `retail`.
+- **Method page, How it works, "Fill in items without daily prices":** "use the average change for that calendar month over the last 3 years" no longer holds. Those items now use a ridge regression on their own index change the month before, with a dummy for each calendar month, so a run of rises or falls carries over. The 3-year average is used only until an item has 36 months to fit on. The Model changes table's ridge-v1 row, "seasonal average for uncovered items", needs the same change. (Decided 21 Dec 2026, after the chicken source search found no usable price.) **Made:** in step 4 and in the ridge-v1 row ("a seasonal ridge for items without daily prices").

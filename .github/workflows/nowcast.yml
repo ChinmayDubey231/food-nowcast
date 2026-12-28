@@ -1,0 +1,113 @@
+# Nowcasts at 9 AM IST: early on the 16th (prices for days 1-15), month-end on the 1st and final
+# on the 10th (last month, whole month). Each run's file is committed and pushed, then its commit
+# is added to pipeline-data/ledger.json in a second commit (see PIPELINE-DATA.md).
+# Runs only when the repository variable PIPELINE_NOWCASTS is "on" or "practice". A month with an
+# entry in ledger.json counts as live on the site. With "practice", each run's file goes to
+# pipeline/practice/ instead and nothing goes in the ledger, so the site shows none of it.
+name: Nowcast
+
+on:
+  schedule:
+    - cron: "30 3 1,10,16 * *"
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Which run
+        required: true
+        type: choice
+        options: [early, month-end, final]
+      month:
+        description: "Month, YYYY-MM (blank: this month for early, else last month)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline # one pipeline workflow at a time, so pushes don't collide
+  cancel-in-progress: false
+
+jobs:
+  nowcast:
+    if: vars.PIPELINE_NOWCASTS == 'on' || vars.PIPELINE_NOWCASTS == 'practice'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: pipeline
+    env:
+      MODE: ${{ vars.PIPELINE_NOWCASTS }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the ledger needs the full history
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Pick the run
+        env:
+          INPUT_RUN: ${{ inputs.run }}
+          INPUT_MONTH: ${{ inputs.month }}
+        run: |
+          RUN="$INPUT_RUN"
+          if [ -z "$RUN" ]; then
+            case "$(TZ=IST-5:30 date +%d)" in
+              16) RUN=early ;;
+              01) RUN=month-end ;;
+              10) RUN=final ;;
+              *) echo "No nowcast is due on day $(TZ=IST-5:30 date +%d)."; exit 1 ;;
+            esac
+          fi
+          MONTH="$INPUT_MONTH"
+          if [ -z "$MONTH" ]; then
+            MONTH=$(python -B -c "import sys; from datetime import datetime; from foodpulse import model, official; print(model.default_month(sys.argv[1], datetime.now(official.IST).date()))" "$RUN")
+          fi
+          echo "RUN=$RUN" >> "$GITHUB_ENV"
+          echo "MONTH=$MONTH" >> "$GITHUB_ENV"
+          echo "FILE=nowcasts/$MONTH-$RUN.json" >> "$GITHUB_ENV"
+          if [ "$MODE" = practice ]; then
+            echo "OUT=practice/$MONTH-$RUN.json" >> "$GITHUB_ENV"
+          else
+            echo "OUT=../pipeline-data/nowcasts/$MONTH-$RUN.json" >> "$GITHUB_ENV"
+          fi
+          echo "Run: $RUN for $MONTH ($MODE)"
+
+      - name: Write and push the nowcast
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f "$OUT" ]; then
+            echo "${OUT#../} is already published."
+            exit 0
+          fi
+          if [ "$MODE" = practice ]; then
+            python -B -m foodpulse nowcast "$RUN" "$MONTH" --practice
+            MESSAGE="Practice nowcast for $MONTH, $RUN run"
+          else
+            python -B -m foodpulse nowcast "$RUN" "$MONTH"
+            MESSAGE="Nowcast for $MONTH, $RUN run"
+          fi
+          python -B -m foodpulse check
+          git add "$OUT"
+          git commit -q -m "$MESSAGE"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          git log -1 --format='Pushed %h: %s'
+
+      - name: Add it to the ledger
+        if: vars.PIPELINE_NOWCASTS == 'on' # practice runs never go in the ledger
+        run: |
+          git fetch -q origin main
+          python -B -m foodpulse ledger "$FILE"
+          python -B -m foodpulse check
+          if [ -z "$(git status --porcelain -- ../pipeline-data/ledger.json)" ]; then
+            exit 0 # already in the ledger
+          fi
+          git add ../pipeline-data/ledger.json
+          git commit -q -m "Ledger: $FILE"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          git log -1 --format='Pushed %h: %s'

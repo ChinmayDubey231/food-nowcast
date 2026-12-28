@@ -3,9 +3,11 @@ import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
 
 import "./globals.css";
-import { SiteHeader } from "@/components/site/site-header";
+import { SiteHeader, type DataTag } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { site } from "@/data/site";
+import { pipelineData } from "@/lib/pipeline/load";
+import { dataMode } from "@/lib/pipeline/mode";
 
 // Work Sans (variable, 100–900), bundled in the repo so builds don't depend on Google Fonts.
 const workSans = localFont({
@@ -41,6 +43,12 @@ export const viewport: Viewport = {
   ],
 };
 
+/** The header's tag: Sample with the sample files, Practice with practice nowcasts, none with live data. */
+function dataTag(): DataTag {
+  if (dataMode() === "sample") return "sample";
+  return pipelineData().practice ? "practice" : null;
+}
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-IN" suppressHydrationWarning>
@@ -53,7 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             Skip to content
           </a>
           <div className="flex min-h-screen w-full flex-col items-center gap-4 bg-default-background px-8 py-5 mobile:gap-3 mobile:px-3 mobile:py-3">
-            <SiteHeader />
+            <SiteHeader tag={dataTag()} />
             <main id="main" className="flex w-full flex-col items-center gap-4 mobile:gap-3">
               {children}
             </main>

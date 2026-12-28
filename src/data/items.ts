@@ -1,13 +1,43 @@
-// SAMPLE DATA for the item pages. Replace with the pipeline's output.
+// SAMPLE DATA for the item pages. With FOODPULSE_DATA=pipeline, the pages are built from
+// pipeline-data/ instead (src/lib/pipeline/item.ts), in this same shape.
 // Chart paths are in the chart's own coordinates (760 x 220 and 560 x 200).
 
 export type ItemData = {
   slug: string;
   name: string;
   weightInFood: string;
+  /** Which daily prices the item has: they decide the page's wording and the chart's legend. */
+  feeds: { retail: boolean; mandi: boolean };
   stats: { label: string; value: string; change: string; tone: "up" | "down" | "good" | "muted" }[];
-  daily: { retail: string; mandi: string; yLabels: { label: string; top: string }[] };
-  monthly: { official: number[]; nowcast: number; maxAbs: number };
+  daily: {
+    /** A path for each line. A day with no price breaks the line, and "" draws nothing. */
+    retail: string;
+    mandi: string;
+    /** Top to bottom, each with its grid line at y. */
+    yLabels: { label: string; top: string; y: number }[];
+    /** The chart's first and last days, as "1 Nov". */
+    from: string;
+    to: string;
+    /** The line at the start of the newest month, and where its label sits (left or right, in %). */
+    marker: { x: number; label: string; left?: string; right?: string };
+    note: string;
+    /** The chart's description for screen readers. */
+    label: string;
+  };
+  monthly: {
+    /** One name per bar, oldest first. The axis shows each name's first letter. */
+    months: string[];
+    /** The official change for each bar before the nowcast, in percent. null when there is no figure. */
+    official: (number | null)[];
+    /** The nowcast month's change, the last bar. null before the first nowcast. */
+    nowcast: number | null;
+    /** The axis top, in percent. Below zero the chart has room for about 0.7 of it. */
+    maxAbs: number;
+    /** The nowcast bar's legend, such as "December nowcast". */
+    nowcastLabel: string;
+    /** The chart's description for screen readers. */
+    label: string;
+  };
   backtest: { label: string; value: string; percent: number; barClass: string }[];
   backtestNote: string;
 };
@@ -17,6 +47,7 @@ export const items: Record<string, ItemData> = {
     slug: "tomato",
     name: "Tomato",
     weightInFood: "1.4%",
+    feeds: { retail: true, mandi: true },
     stats: [
       { label: "Retail price, December average", value: "₹46/kg", change: "+18.2% on November", tone: "up" },
       { label: "Mandi modal price", value: "₹2,860/qtl", change: "+24.5% on November", tone: "up" },
@@ -29,14 +60,26 @@ export const items: Record<string, ItemData> = {
       mandi:
         "M40 165 L52 167.3 L64 167.7 L76 168 L88 164.1 L100 165.2 L112 163.1 L124 167.3 L137 166.4 L149 167.6 L161 168.4 L173 169 L185 166.4 L197 165.4 L209 164.5 L221 163.6 L233 167.6 L245 161.5 L257 161.1 L269 159.7 L281 159.3 L293 159.4 L305 160.4 L318 156.5 L330 156.3 L342 154.7 L354 157.2 L366 156.2 L378 153.4 L390 153 L402 150.4 L414 147.8 L426 148.2 L438 149.6 L450 148.7 L462 147 L474 145.3 L487 147.6 L499 140.9 L511 141.8 L523 142.2 L535 140.5 L547 137 L559 136.9 L571 137.4 L583 135.7 L595 137.6 L607 138.3 L619 137.4 L631 135.2 L643 138.9 L655 137.7 L668 139.4 L680 136.6 L692 140.9 L704 135 L716 135.8 L728 138.5 L740 139.2 L752 140.8",
       yLabels: [
-        { label: "₹50", top: "20.5%" },
-        { label: "₹40", top: "38.6%" },
-        { label: "₹30", top: "56.8%" },
-        { label: "₹20", top: "75%" },
+        { label: "₹50", top: "20.5%", y: 54 },
+        { label: "₹40", top: "38.6%", y: 94 },
+        { label: "₹30", top: "56.8%", y: 134 },
+        { label: "₹20", top: "75%", y: 174 },
       ],
+      from: "1 Nov",
+      to: "30 Dec",
+      marker: { x: 402, label: "1 Dec", left: "53.7%" },
+      note: "All-India median, rupees per kg. Mandi prices usually move first.",
+      label: "Tomato retail and mandi prices over the last 60 days, both rising through December",
     },
     // Month-on-month item index change, Jan to Nov 2026 (official), then the December nowcast. Percent.
-    monthly: { official: [-17, -11.5, -6, 3.5, 14, 40, 26.5, -9.5, -21, -7.5, 8.5], nowcast: 14.8, maxAbs: 40 },
+    monthly: {
+      months: ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"],
+      official: [-17, -11.5, -6, 3.5, 14, 40, 26.5, -9.5, -21, -7.5, 8.5],
+      nowcast: 14.8,
+      maxAbs: 40,
+      nowcastLabel: "December nowcast",
+      label: "Monthly item index changes for 2026, with the December nowcast",
+    },
     backtest: [
       { label: "FoodPulse", value: "2.9 pp", percent: 47, barClass: "bg-brand-600" },
       { label: "Raw price change", value: "4.1 pp", percent: 66, barClass: "bg-axis" },

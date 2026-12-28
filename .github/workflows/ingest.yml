@@ -1,0 +1,73 @@
+# Daily ingest: DoCA retail prices, Agmarknet mandi prices and MoSPI's figures.
+# Runs only when the repository variable PIPELINE_INGEST is "on" (Settings > Secrets and
+# variables > Actions > Variables), and needs the secret DATA_GOV_IN_API_KEY.
+# It commits what the runs wrote: pipeline-data/ and the raw store in pipeline/raw/.
+name: Daily ingest
+
+on:
+  schedule:
+    - cron: "30 16 * * *" # 10 PM IST: the day's reports, and MoSPI's figures
+    - cron: "30 0 * * *" # 6 AM IST: the retry for late reports
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline # one pipeline workflow at a time, so pushes don't collide
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: vars.PIPELINE_INGEST == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: pipeline
+    env:
+      DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Retail prices (DoCA)
+        id: retail
+        continue-on-error: true
+        run: python -B -m foodpulse retail
+
+      - name: Mandi prices (Agmarknet)
+        id: mandi
+        continue-on-error: true
+        run: python -B -m foodpulse mandi
+
+      - name: Official figures (MoSPI)
+        id: official
+        if: github.event.schedule != '30 0 * * *'
+        continue-on-error: true
+        run: python -B -m foodpulse official
+
+      # Commit even when a source failed: health.json then records it as late or down.
+      - name: Check and commit
+        run: |
+          python -B -m foodpulse check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A ../pipeline-data raw
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git commit -q -m "Daily ingest, $(TZ=IST-5:30 date '+%Y-%m-%d %H:%M') IST"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          git log -1 --format='Pushed %h: %s'
+
+      - name: Fail if a source failed
+        if: steps.retail.outcome == 'failure' || steps.mandi.outcome == 'failure' || steps.official.outcome == 'failure'
+        run: |
+          echo "retail: ${{ steps.retail.outcome }}, mandi: ${{ steps.mandi.outcome }}, official: ${{ steps.official.outcome }}"
+          exit 1

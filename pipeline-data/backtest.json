@@ -1,0 +1,834 @@
+{
+  "schema_version": 1,
+  "model": "ridge-v1",
+  "run": "month-end",
+  "months": [
+    {
+      "month": "2026-11",
+      "nowcast_mom_pct": 0.27,
+      "baselines_mom_pct": {
+        "random_walk": 0.94,
+        "seasonal": 0.31,
+        "raw_prices": -0.99
+      }
+    },
+    {
+      "month": "2026-10",
+      "nowcast_mom_pct": 1.22,
+      "baselines_mom_pct": {
+        "random_walk": 1.3,
+        "seasonal": 1.16,
+        "raw_prices": 1.65
+      }
+    },
+    {
+      "month": "2026-09",
+      "nowcast_mom_pct": 1.29,
+      "baselines_mom_pct": {
+        "random_walk": 1.21,
+        "seasonal": -0.43,
+        "raw_prices": 2.78
+      }
+    },
+    {
+      "month": "2026-08",
+      "nowcast_mom_pct": 0.81,
+      "baselines_mom_pct": {
+        "random_walk": 2.09,
+        "seasonal": -0.11,
+        "raw_prices": 2.33
+      }
+    },
+    {
+      "month": "2026-07",
+      "nowcast_mom_pct": 1.05,
+      "baselines_mom_pct": {
+        "random_walk": 1.71,
+        "seasonal": 3.79,
+        "raw_prices": 2.94
+      }
+    },
+    {
+      "month": "2026-06",
+      "nowcast_mom_pct": 1.33,
+      "baselines_mom_pct": {
+        "random_walk": 0.92,
+        "seasonal": 2.3,
+        "raw_prices": 1.76
+      }
+    },
+    {
+      "month": "2026-05",
+      "nowcast_mom_pct": 1.18,
+      "baselines_mom_pct": {
+        "random_walk": 0.24,
+        "seasonal": 0.61,
+        "raw_prices": 1.67
+      }
+    },
+    {
+      "month": "2026-04",
+      "nowcast_mom_pct": 0.79,
+      "baselines_mom_pct": {
+        "random_walk": 0.25,
+        "seasonal": 0.41,
+        "raw_prices": -0.33
+      }
+    },
+    {
+      "month": "2026-03",
+      "nowcast_mom_pct": 0.25,
+      "baselines_mom_pct": {
+        "random_walk": -0.15,
+        "seasonal": 0.11,
+        "raw_prices": -1.95
+      }
+    },
+    {
+      "month": "2026-02",
+      "nowcast_mom_pct": -0.37,
+      "baselines_mom_pct": {
+        "random_walk": -0.05,
+        "seasonal": -0.52,
+        "raw_prices": -1.4
+      }
+    },
+    {
+      "month": "2026-01",
+      "nowcast_mom_pct": -0.38,
+      "baselines_mom_pct": {
+        "random_walk": -0.34,
+        "seasonal": -0.17,
+        "raw_prices": -0.9
+      }
+    },
+    {
+      "month": "2025-12",
+      "nowcast_mom_pct": -0.31,
+      "baselines_mom_pct": {
+        "random_walk": 0.49,
+        "seasonal": -1.33,
+        "raw_prices": -0.12
+      }
+    },
+    {
+      "month": "2025-11",
+      "nowcast_mom_pct": 0.25,
+      "baselines_mom_pct": {
+        "random_walk": -0.17,
+        "seasonal": -0.15,
+        "raw_prices": 1.37
+      }
+    },
+    {
+      "month": "2025-10",
+      "nowcast_mom_pct": 0.47,
+      "baselines_mom_pct": {
+        "random_walk": -0.35,
+        "seasonal": 1.57,
+        "raw_prices": -0.78
+      }
+    },
+    {
+      "month": "2025-09",
+      "nowcast_mom_pct": -0.57,
+      "baselines_mom_pct": {
+        "random_walk": 0.79,
+        "seasonal": -0.01,
+        "raw_prices": -2.04
+      }
+    },
+    {
+      "month": "2025-08",
+      "nowcast_mom_pct": 0.5,
+      "baselines_mom_pct": {
+        "random_walk": 1.9,
+        "seasonal": -0.12,
+        "raw_prices": 2.16
+      }
+    },
+    {
+      "month": "2025-07",
+      "nowcast_mom_pct": 1.2,
+      "baselines_mom_pct": {
+        "random_walk": 1.19,
+        "seasonal": 3.16,
+        "raw_prices": 4.13
+      }
+    },
+    {
+      "month": "2025-06",
+      "nowcast_mom_pct": 1.4,
+      "baselines_mom_pct": {
+        "random_walk": 0.36,
+        "seasonal": 2.23,
+        "raw_prices": 2.51
+      }
+    },
+    {
+      "month": "2025-05",
+      "nowcast_mom_pct": 0.46,
+      "baselines_mom_pct": {
+        "random_walk": -0.09,
+        "seasonal": 1.02,
+        "raw_prices": -0.81
+      }
+    },
+    {
+      "month": "2025-04",
+      "nowcast_mom_pct": 0.32,
+      "baselines_mom_pct": {
+        "random_walk": -0.13,
+        "seasonal": 0.94,
+        "raw_prices": -1.45
+      }
+    },
+    {
+      "month": "2025-03",
+      "nowcast_mom_pct": -0.33,
+      "baselines_mom_pct": {
+        "random_walk": -1.44,
+        "seasonal": 0.61,
+        "raw_prices": -2.11
+      }
+    },
+    {
+      "month": "2025-02",
+      "nowcast_mom_pct": -0.85,
+      "baselines_mom_pct": {
+        "random_walk": -2.95,
+        "seasonal": -0.1,
+        "raw_prices": -4.68
+      }
+    }
+  ],
+  "items": [
+    {
+      "slug": "rice",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.33,
+        "random_walk": 0.33,
+        "seasonal": 0.61,
+        "raw_prices": 0.45
+      }
+    },
+    {
+      "slug": "wheat",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.33,
+        "random_walk": 0.56,
+        "seasonal": 0.81,
+        "raw_prices": 1.6
+      }
+    },
+    {
+      "slug": "jowar",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 1.01,
+        "random_walk": 1.08,
+        "seasonal": 1.24,
+        "raw_prices": 2.73
+      }
+    },
+    {
+      "slug": "ragi",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.58,
+        "random_walk": 0.58,
+        "seasonal": 0.77,
+        "raw_prices": 1.86
+      }
+    },
+    {
+      "slug": "bajra",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.83,
+        "random_walk": 1.01,
+        "seasonal": 1.09,
+        "raw_prices": 2.48
+      }
+    },
+    {
+      "slug": "maize",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.69,
+        "random_walk": 0.72,
+        "seasonal": 0.84,
+        "raw_prices": 2.11
+      }
+    },
+    {
+      "slug": "fish-prawn",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.65,
+        "random_walk": 1.0,
+        "seasonal": 0.65,
+        "raw_prices": 1.28
+      }
+    },
+    {
+      "slug": "mustard-oil",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.81,
+        "random_walk": 1.03,
+        "seasonal": 1.79,
+        "raw_prices": 0.8
+      }
+    },
+    {
+      "slug": "coconut-oil",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 1.18,
+        "random_walk": 1.7,
+        "seasonal": 2.96,
+        "raw_prices": 1.95
+      }
+    },
+    {
+      "slug": "banana",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 1.09,
+        "random_walk": 2.1,
+        "seasonal": 1.87,
+        "raw_prices": 1.21
+      }
+    },
+    {
+      "slug": "mango",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 5.5,
+        "random_walk": 11.06,
+        "seasonal": 6.12,
+        "raw_prices": 24.53
+      }
+    },
+    {
+      "slug": "green-coconut",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.73,
+        "random_walk": 1.12,
+        "seasonal": 0.73,
+        "raw_prices": 2.01
+      }
+    },
+    {
+      "slug": "coconut",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 1.12,
+        "random_walk": 1.5,
+        "seasonal": 1.7,
+        "raw_prices": 2.11
+      }
+    },
+    {
+      "slug": "papaya",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 1.54,
+        "random_walk": 3.4,
+        "seasonal": 2.5,
+        "raw_prices": 2.15
+      }
+    },
+    {
+      "slug": "guava",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 2.49,
+        "random_walk": 4.85,
+        "seasonal": 2.98,
+        "raw_prices": 5.41
+      }
+    },
+    {
+      "slug": "pineapple",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 3.43,
+        "random_walk": 6.07,
+        "seasonal": 4.36,
+        "raw_prices": 3.84
+      }
+    },
+    {
+      "slug": "orange-sweet-lime",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 1.77,
+        "random_walk": 2.74,
+        "seasonal": 2.6,
+        "raw_prices": 3.78
+      }
+    },
+    {
+      "slug": "lemon",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 4.11,
+        "random_walk": 9.17,
+        "seasonal": 5.13,
+        "raw_prices": 7.14
+      }
+    },
+    {
+      "slug": "apple",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 1.64,
+        "random_walk": 4.07,
+        "seasonal": 2.6,
+        "raw_prices": 2.63
+      }
+    },
+    {
+      "slug": "pear",
+      "from": "2025-10",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 3.54,
+        "random_walk": 4.02,
+        "seasonal": 3.7,
+        "raw_prices": 6.86
+      }
+    },
+    {
+      "slug": "grapes",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 2.8,
+        "random_walk": 5.33,
+        "seasonal": 3.61,
+        "raw_prices": 4.34
+      }
+    },
+    {
+      "slug": "watermelon",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 6.13,
+        "random_walk": 10.65,
+        "seasonal": 6.98,
+        "raw_prices": 8.76
+      }
+    },
+    {
+      "slug": "kharbooza",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 5.12,
+        "random_walk": 11.18,
+        "seasonal": 6.96,
+        "raw_prices": 8.13
+      }
+    },
+    {
+      "slug": "copra",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 1.05,
+        "random_walk": 1.07,
+        "seasonal": 1.58,
+        "raw_prices": 3.92
+      }
+    },
+    {
+      "slug": "groundnut",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.78,
+        "random_walk": 0.84,
+        "seasonal": 1.05,
+        "raw_prices": 2.3
+      }
+    },
+    {
+      "slug": "cashew",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.34,
+        "random_walk": 0.33,
+        "seasonal": 0.66,
+        "raw_prices": 2.0
+      }
+    },
+    {
+      "slug": "cauliflower",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 4.02,
+        "random_walk": 8.57,
+        "seasonal": 5.63,
+        "raw_prices": 7.19
+      }
+    },
+    {
+      "slug": "cabbage",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 2.52,
+        "random_walk": 6.11,
+        "seasonal": 5.0,
+        "raw_prices": 5.56
+      }
+    },
+    {
+      "slug": "leafy-vegetables",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 2.03,
+        "random_walk": 4.3,
+        "seasonal": 2.19,
+        "raw_prices": 6.63
+      }
+    },
+    {
+      "slug": "tomato",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 6.49,
+        "random_walk": 25.46,
+        "seasonal": 20.27,
+        "raw_prices": 10.2
+      }
+    },
+    {
+      "slug": "ladys-finger",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 2.76,
+        "random_walk": 7.78,
+        "seasonal": 4.62,
+        "raw_prices": 6.04
+      }
+    },
+    {
+      "slug": "brinjal",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 2.87,
+        "random_walk": 6.32,
+        "seasonal": 4.8,
+        "raw_prices": 4.06
+      }
+    },
+    {
+      "slug": "green-chillies",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 2.75,
+        "random_walk": 7.19,
+        "seasonal": 5.42,
+        "raw_prices": 7.12
+      }
+    },
+    {
+      "slug": "gourd-pumpkin",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 2.09,
+        "random_walk": 4.51,
+        "seasonal": 3.14,
+        "raw_prices": 6.1
+      }
+    },
+    {
+      "slug": "parwal-kundru",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 7.2,
+        "random_walk": 12.38,
+        "seasonal": 7.63,
+        "raw_prices": 14.7
+      }
+    },
+    {
+      "slug": "beans",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 2.51,
+        "random_walk": 4.64,
+        "seasonal": 4.04,
+        "raw_prices": 8.91
+      }
+    },
+    {
+      "slug": "green-peas",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 5.78,
+        "random_walk": 13.3,
+        "seasonal": 6.37,
+        "raw_prices": 10.13
+      }
+    },
+    {
+      "slug": "onion",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 3.31,
+        "random_walk": 12.11,
+        "seasonal": 12.38,
+        "raw_prices": 5.17
+      }
+    },
+    {
+      "slug": "garlic",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 2.41,
+        "random_walk": 4.22,
+        "seasonal": 6.92,
+        "raw_prices": 3.41
+      }
+    },
+    {
+      "slug": "carrot",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 2.7,
+        "random_walk": 6.23,
+        "seasonal": 5.01,
+        "raw_prices": 6.03
+      }
+    },
+    {
+      "slug": "radish",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 3.13,
+        "random_walk": 5.79,
+        "seasonal": 3.38,
+        "raw_prices": 6.05
+      }
+    },
+    {
+      "slug": "potato",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 1.72,
+        "random_walk": 5.81,
+        "seasonal": 6.02,
+        "raw_prices": 3.17
+      }
+    },
+    {
+      "slug": "tur-dal",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 1.28,
+        "random_walk": 1.3,
+        "seasonal": 2.58,
+        "raw_prices": 3.76
+      }
+    },
+    {
+      "slug": "moong-dal",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.54,
+        "random_walk": 0.6,
+        "seasonal": 1.02,
+        "raw_prices": 1.87
+      }
+    },
+    {
+      "slug": "urad-dal",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.8,
+        "random_walk": 0.85,
+        "seasonal": 1.76,
+        "raw_prices": 2.65
+      }
+    },
+    {
+      "slug": "masoor-dal",
+      "from": "2018-08",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.53,
+        "random_walk": 0.56,
+        "seasonal": 0.96,
+        "raw_prices": 0.58
+      }
+    },
+    {
+      "slug": "chana-whole",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.67,
+        "random_walk": 0.75,
+        "seasonal": 1.56,
+        "raw_prices": 2.68
+      }
+    },
+    {
+      "slug": "peas-chickpeas",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.8,
+        "random_walk": 0.82,
+        "seasonal": 1.19,
+        "raw_prices": 4.73
+      }
+    },
+    {
+      "slug": "sugar",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.65,
+        "random_walk": 0.87,
+        "seasonal": 1.08,
+        "raw_prices": 0.7
+      }
+    },
+    {
+      "slug": "jaggery",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.58,
+        "random_walk": 0.77,
+        "seasonal": 0.68,
+        "raw_prices": 0.96
+      }
+    },
+    {
+      "slug": "dry-chillies",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.59,
+        "random_walk": 0.55,
+        "seasonal": 1.4,
+        "raw_prices": 4.29
+      }
+    },
+    {
+      "slug": "cumin",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.85,
+        "random_walk": 0.91,
+        "seasonal": 2.28,
+        "raw_prices": 4.67
+      }
+    },
+    {
+      "slug": "coriander",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.45,
+        "random_walk": 0.45,
+        "seasonal": 1.01,
+        "raw_prices": 4.89
+      }
+    },
+    {
+      "slug": "ginger",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 1.75,
+        "random_walk": 3.75,
+        "seasonal": 4.64,
+        "raw_prices": 2.97
+      }
+    },
+    {
+      "slug": "turmeric",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.45,
+        "random_walk": 0.42,
+        "seasonal": 0.59,
+        "raw_prices": 4.18
+      }
+    },
+    {
+      "slug": "black-pepper",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.56,
+        "random_walk": 0.55,
+        "seasonal": 0.89,
+        "raw_prices": 2.58
+      }
+    },
+    {
+      "slug": "tamarind",
+      "from": "2017-03",
+      "to": "2026-11",
+      "avg_miss_pp": {
+        "model": 0.87,
+        "random_walk": 0.84,
+        "seasonal": 1.24,
+        "raw_prices": 3.47
+      }
+    }
+  ]
+}

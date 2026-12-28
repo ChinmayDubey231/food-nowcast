@@ -1,9 +1,14 @@
 // Built from the Subframe page "Drivers". All figures are sample data, in src/data/drivers.ts.
+// With FOODPULSE_DATA=pipeline, the page is built from the latest nowcast in pipeline-data/
+// instead (src/lib/pipeline/drivers.ts).
 import { Fragment } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
-import { drivers, type Tone } from "@/data/drivers";
+import { drivers as sampleDrivers, type DriversData, type RowTone, type Tone } from "@/data/drivers";
+import { buildDrivers } from "@/lib/pipeline/drivers";
+import { pipelineData } from "@/lib/pipeline/load";
+import { dataMode } from "@/lib/pipeline/mode";
 
 export const metadata: Metadata = {
   title: "Drivers",
@@ -11,8 +16,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/drivers" },
 };
 
-const toneText: Record<Tone, string> = { up: "text-error-500", down: "text-down" };
-const toneBar: Record<Tone, string> = { up: "bg-error-500", down: "bg-down" };
+const toneText: Record<RowTone, string> = { up: "text-error-500", down: "text-down", flat: "text-subtext-color" };
+const toneBar: Record<RowTone, string> = { up: "bg-error-500", down: "bg-down", flat: "bg-neutral-300" };
 const toneFill: Record<Tone, string> = { up: "var(--fp-up)", down: "var(--fp-down)" };
 
 /** Waterfall bars sit in fixed slots: 58 wide, one every 90 from x = 52. */
@@ -28,15 +33,14 @@ function changeText(value: string) {
 }
 
 /** Contribution bars start at the zero line (30% along the track): rises go right, falls go left. */
-function barPosition(tone: Tone, width: number) {
+function barPosition(tone: RowTone, width: number) {
   return { left: `${tone === "up" ? 30 : (30 - width).toFixed(1)}%`, width: `${width}%` };
 }
 
 const cell = "grow shrink-0 basis-0 text-body font-body";
 
 export default function DriversPage() {
-  const { waterfall } = drivers;
-  const totalIndex = waterfall.steps.length;
+  const drivers = dataMode() === "pipeline" ? buildDrivers(pipelineData()) : sampleDrivers;
 
   return (
     <>
@@ -50,29 +54,44 @@ export default function DriversPage() {
             and the steps add up to the nowcast.
           </p>
         </div>
-        <div className="flex flex-col items-start gap-1 mobile:w-full">
-          <span className="text-caption font-caption text-subtext-color">Month</span>
-          <div className="flex h-11 w-[260px] flex-none items-center justify-between rounded-xl border border-solid border-neutral-300 bg-card px-3.5 shrink mobile:w-full">
-            <span className="text-body font-body text-default-font">{drivers.monthLabel}</span>
-            <svg
-              className="font-sans text-[16px] font-[400] leading-[24px] text-default-font"
-              width="1em"
-              height="1em"
-              viewBox="0 0 16 16"
-            >
-              <path
-                style={{ stroke: "var(--fp-ink)" }}
-                d="m4 6 4 4 4-4"
-                fill="none"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+        {drivers && (
+          <div className="flex flex-col items-start gap-1 mobile:w-full">
+            <span className="text-caption font-caption text-subtext-color">Month</span>
+            <div className="flex h-11 w-[260px] flex-none items-center justify-between rounded-xl border border-solid border-neutral-300 bg-card px-3.5 shrink mobile:w-full">
+              <span className="text-body font-body text-default-font">{drivers.monthLabel}</span>
+              <svg
+                className="font-sans text-[16px] font-[400] leading-[24px] text-default-font"
+                width="1em"
+                height="1em"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  style={{ stroke: "var(--fp-ink)" }}
+                  d="m4 6 4 4 4-4"
+                  fill="none"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
+      {drivers ? <Breakdown drivers={drivers} /> : <NoNowcast />}
+    </>
+  );
+}
+
+/** The waterfall and the table, for a month with a nowcast. */
+function Breakdown({ drivers }: { drivers: DriversData }) {
+  const { waterfall } = drivers;
+  const totalIndex = waterfall.steps.length;
+  const showArrivals = drivers.items.some((item) => item.arrivals !== undefined);
+
+  return (
+    <>
       <div className="flex w-full max-w-[1280px] flex-col items-start gap-3 rounded-2xl border border-solid border-neutral-border bg-card px-5 py-5">
         <div className="flex w-full flex-wrap justify-between items-baseline gap-3">
           <span className="text-heading-3 font-heading-3 text-default-font">
@@ -94,15 +113,10 @@ export default function DriversPage() {
                 height="1em"
                 viewBox="0 0 760 262"
               >
-                {[
-                  { y: 45, stroke: "var(--fp-grid)" },
-                  { y: 104, stroke: "var(--fp-grid)" },
-                  { y: 163, stroke: "var(--fp-grid)" },
-                  { y: 222, stroke: "var(--fp-axis)" },
-                ].map(({ y, stroke }) => (
+                {waterfall.yLabels.map(({ y, zero }) => (
                   <path
                     key={y}
-                    style={{ stroke }}
+                    style={{ stroke: zero ? "var(--fp-axis)" : "var(--fp-grid)" }}
                     d={`M36 ${y} L756 ${y}`}
                     fill="rgb(0 0 0)"
                     strokeWidth="1"
@@ -198,15 +212,12 @@ export default function DriversPage() {
 
       <div className="flex w-full max-w-[1280px] flex-col items-start gap-2 rounded-2xl border border-solid border-neutral-border bg-card px-5 py-5">
         <span className="text-heading-3 font-heading-3 text-default-font">Items with a daily price feed</span>
-        <span className="text-caption font-caption text-subtext-color">
-          Changes are this month&#39;s average against last month&#39;s. Arrivals compare mandi supply with the same
-          month&#39;s 3-year average.
-        </span>
+        <span className="text-caption font-caption text-subtext-color">{drivers.tableNote}</span>
         <div className="flex w-full flex-col items-start overflow-x-auto">
           <div className="flex w-full min-w-[820px] flex-col items-start">
             <div className="flex w-full items-center gap-3 py-2">
               <span className="w-[140px] flex-none text-body font-body text-subtext-color">Item</span>
-              {["Weight in food", "Retail price", "Mandi price", "Arrivals"].map((h) => (
+              {["Weight in food", "Retail price", "Mandi price", ...(showArrivals ? ["Arrivals"] : [])].map((h) => (
                 <span key={h} className={`${cell} text-subtext-color text-right`}>
                   {h}
                 </span>
@@ -231,7 +242,7 @@ export default function DriversPage() {
                 <span className={`${cell} text-subtext-color text-right`}>{item.weight}</span>
                 <span className={`${cell} ${changeText(item.retail)} text-right`}>{item.retail}</span>
                 <span className={`${cell} ${changeText(item.mandi)} text-right`}>{item.mandi}</span>
-                <span className={`${cell} text-subtext-color text-right`}>{item.arrivals}</span>
+                {showArrivals && <span className={`${cell} text-subtext-color text-right`}>{item.arrivals}</span>}
                 <div className="flex w-60 flex-none items-center gap-2.5 pl-3">
                   <div className="flex h-2 grow shrink-0 basis-0 items-start rounded-full bg-neutral-100 relative">
                     <div className="flex w-px flex-none items-start bg-neutral-300 absolute left-[30%] -top-1 -bottom-1 shrink" />
@@ -250,5 +261,14 @@ export default function DriversPage() {
         </div>
       </div>
     </>
+  );
+}
+
+function NoNowcast() {
+  return (
+    <div className="flex w-full max-w-[1280px] flex-col items-start gap-2 rounded-2xl border border-solid border-neutral-border bg-card px-5 py-5">
+      <span className="text-heading-3 font-heading-3 text-default-font">No nowcast yet</span>
+      <span className="text-body font-body text-subtext-color">The breakdown appears with the first nowcast.</span>
+    </div>
   );
 }

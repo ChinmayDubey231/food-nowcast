@@ -186,3 +186,15 @@ html {
 .dark footer.site-footer {
   box-shadow: inset 0 0 0 1px var(--fp-line);
 }
+
+/*
+ * Charts with time running left to right sit in boxes that scroll sideways on narrow screens.
+ * These open at their right end, on the newest days, instead of the oldest: a right-to-left box
+ * starts scrolled to its right edge, and its content is set back to left-to-right.
+ */
+.opens-at-end {
+  direction: rtl;
+}
+.opens-at-end > * {
+  direction: ltr;
+}

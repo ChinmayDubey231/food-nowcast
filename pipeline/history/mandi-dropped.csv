@@ -1,0 +1,426 @@
+slug,day,state,rows,median_modal,nearby_median
+wheat,2023-01-26,Karnataka,1,1,2816
+fish-prawn,2018-05-05,Tripura,3,2,21000
+fish-prawn,2025-12-05,NCT of Delhi,16,2.73,18750
+fish-prawn,2025-12-12,NCT of Delhi,17,4.45,18750
+fish-prawn,2025-12-19,NCT of Delhi,14,1.9,18750
+banana,2023-10-26,Andaman and Nicobar,1,40,2272.5
+banana,2024-06-19,Tamil Nadu,83,46,4350
+banana,2024-06-26,Andaman and Nicobar,1,40,2035
+banana,2024-06-26,Tamil Nadu,83,50,4800
+banana,2024-07-05,Tamil Nadu,83,50,5000
+banana,2025-12-12,Nagaland,2,0.62,5000
+mango,2024-06-19,Tamil Nadu,76,40,6000
+mango,2024-06-26,Tamil Nadu,74,40,7000
+mango,2024-07-05,Tamil Nadu,74,40,8000
+green-coconut,2024-04-05,Rajasthan,1,31,1415.5
+green-coconut,2024-06-19,Tamil Nadu,34,30,3000
+green-coconut,2024-06-26,Rajasthan,1,44,1583.25
+green-coconut,2024-06-26,Tamil Nadu,34,30,3000
+green-coconut,2024-07-05,Tamil Nadu,31,25,3000
+green-coconut,2024-08-12,Rajasthan,1,44,1521.75
+green-coconut,2024-08-19,Rajasthan,1,51,1521
+green-coconut,2024-08-26,Rajasthan,1,54,1521
+green-coconut,2024-09-26,Rajasthan,1,55,1457.25
+green-coconut,2024-11-26,Rajasthan,1,45,1332.5
+green-coconut,2024-12-12,Rajasthan,1,45,1150
+green-coconut,2025-01-06,Rajasthan,1,40,1332.5
+green-coconut,2025-01-27,Rajasthan,1,40,1395
+green-coconut,2025-03-12,Rajasthan,1,48,1445
+green-coconut,2025-03-26,Karnataka,1,20,2700
+green-coconut,2025-05-19,Rajasthan,1,52,2000
+green-coconut,2025-06-26,Rajasthan,1,54,2250
+green-coconut,2025-07-19,Rajasthan,1,55,2405
+green-coconut,2025-08-05,Rajasthan,1,60,2405
+green-coconut,2025-09-26,Rajasthan,1,60,2405
+green-coconut,2025-11-05,Kerala,1,45,5000
+green-coconut,2025-11-05,Rajasthan,3,50,2277.5
+green-coconut,2026-11-26,Andaman and Nicobar,1,35,767.5
+coconut,2014-09-05,Goa,1,720,1275000
+coconut,2014-09-12,Goa,5,1312.5,1237500
+coconut,2014-09-19,Goa,4,1312.5,1237500
+coconut,2014-09-26,Goa,3,1312.5,1237500
+coconut,2016-02-19,Maharashtra,1,13,1150
+coconut,2016-06-13,Goa,1,0.5,650.25
+coconut,2016-06-13,Maharashtra,2,13,582
+coconut,2016-06-20,Maharashtra,1,13,582
+coconut,2016-07-19,Maharashtra,3,17,582
+coconut,2016-08-05,Goa,1,0.5,481
+coconut,2016-08-12,Goa,1,0.5,490.5
+coconut,2016-09-05,Maharashtra,1,12,582.25
+coconut,2016-10-05,Goa,1,0.5,675.12
+coconut,2016-10-05,Maharashtra,3,10,704
+coconut,2016-11-19,Maharashtra,1,8,706
+coconut,2016-12-05,Maharashtra,3,12,706
+coconut,2017-01-05,Odisha,1,4.5,1400
+coconut,2017-02-27,Maharashtra,3,14,932.5
+coconut,2017-03-27,Maharashtra,2,10,934
+coconut,2017-04-05,Maharashtra,1,8,1167
+coconut,2017-04-12,Maharashtra,1,8,933.5
+coconut,2017-06-19,Maharashtra,3,12,934
+coconut,2017-09-05,Maharashtra,2,11.5,1000
+coconut,2017-09-26,Maharashtra,2,11.5,1150
+coconut,2017-10-12,Maharashtra,1,16,1400
+coconut,2017-10-12,Odisha,1,10.24,2250
+coconut,2019-02-05,Goa,1,800,263250
+coconut,2019-09-05,Goa,1,980,375630
+coconut,2019-09-12,Goa,3,1300,625575
+coconut,2019-09-19,Goa,3,1300,625575
+coconut,2019-09-26,Goa,1,1190,650595
+coconut,2024-04-12,Karnataka,1,13,13237
+coconut,2024-04-26,Andaman and Nicobar,1,10,1650
+coconut,2024-06-19,Tamil Nadu,89,34,2337.5
+coconut,2024-06-26,Tamil Nadu,89,32,2412.5
+coconut,2024-07-05,Tamil Nadu,88,32,2937.5
+coconut,2025-11-12,Goa,4,20.25,2175
+coconut,2025-11-19,Goa,6,21.5,2150
+coconut,2025-11-26,Goa,4,20.25,2175
+coconut,2025-12-05,Goa,4,18.75,2150
+coconut,2025-12-12,Goa,2,19.25,1085.75
+coconut,2026-11-12,Andaman and Nicobar,1,30,765
+coconut,2026-11-26,Andaman and Nicobar,1,30,765
+papaya,2014-09-19,Telangana,1,12,406
+papaya,2014-09-26,Telangana,1,10,406
+papaya,2014-10-06,Telangana,1,10,406
+papaya,2014-10-13,Telangana,1,10,406
+papaya,2014-10-20,Telangana,1,12,406
+papaya,2014-10-27,Telangana,1,12,406
+papaya,2015-03-19,Telangana,1,6,230
+papaya,2015-04-20,Telangana,1,6,230
+papaya,2015-05-05,Telangana,1,5,230
+papaya,2024-06-19,Tamil Nadu,70,30,3000
+papaya,2024-06-26,Tamil Nadu,70,30,3000
+papaya,2024-07-05,Tamil Nadu,70,30,3000
+papaya,2025-11-05,Karnataka,1,35,1050
+papaya,2025-11-12,Goa,1,15,1500
+papaya,2025-11-19,Goa,1,15,1500
+papaya,2025-11-19,Telangana,1,9,1075
+papaya,2025-11-26,Goa,1,15,1500
+papaya,2025-12-05,Goa,1,15,757.5
+papaya,2025-12-12,Nagaland,1,0.55,4200
+guava,2018-05-05,Kerala,1,6,5500
+guava,2024-06-19,Tamil Nadu,40,50,5000
+guava,2024-06-26,Tamil Nadu,36,52.5,5000
+guava,2024-07-05,Tamil Nadu,43,52,5000
+pineapple,2016-06-27,Maharashtra,5,40,1725
+pineapple,2019-05-20,Maharashtra,2,57.5,1855
+pineapple,2022-02-12,Karnataka,1,25,2250
+pineapple,2023-08-12,Karnataka,1,25,2250
+pineapple,2023-08-26,Karnataka,1,40,2237.5
+pineapple,2024-06-19,Tamil Nadu,9,60,6000
+pineapple,2024-06-26,Tamil Nadu,7,80,6250
+pineapple,2024-07-05,Tamil Nadu,10,65,6500
+pineapple,2025-07-12,Karnataka,1,30,2500
+pineapple,2025-07-26,Karnataka,1,30,2625
+pineapple,2025-11-12,Goa,1,17.5,1750
+pineapple,2025-11-19,Goa,1,17.5,1750
+pineapple,2025-11-26,Goa,1,17.5,1750
+pineapple,2025-11-26,Nagaland,1,0.4,4200
+pineapple,2025-12-05,Telangana,1,10,405
+pineapple,2025-12-12,Goa,1,17.5,886.25
+pineapple,2025-12-12,Nagaland,1,0.5,4200
+pineapple,2025-12-12,Telangana,1,10,405
+pineapple,2025-12-19,Telangana,1,10,405
+pineapple,2025-12-26,Telangana,1,10,405
+fig,2024-06-19,Tamil Nadu,4,90,9000
+fig,2024-06-26,Tamil Nadu,3,100,9500
+fig,2024-07-05,Tamil Nadu,3,80,10000
+orange-sweet-lime,2024-06-19,Tamil Nadu,10,65,6000
+orange-sweet-lime,2024-06-26,Tamil Nadu,11,70,6000
+orange-sweet-lime,2024-07-05,Tamil Nadu,11,70,6000
+lemon,2018-01-12,Andhra Pradesh,1,12,1025
+lemon,2018-01-26,Andhra Pradesh,1,12,975
+lemon,2024-06-19,Tamil Nadu,78,118.5,9000
+lemon,2024-06-26,Tamil Nadu,78,100,9500
+lemon,2024-07-05,Tamil Nadu,76,90,10000
+apple,2024-06-19,Tamil Nadu,8,200,21500
+apple,2024-06-26,Tamil Nadu,8,200,20750
+apple,2024-07-05,Tamil Nadu,9,200,20000
+grapes,2015-12-19,Madhya Pradesh,1,123,2500
+grapes,2017-02-20,Maharashtra,1,105,4000
+grapes,2024-06-19,Tamil Nadu,10,95,11500
+grapes,2024-06-26,Tamil Nadu,10,85,11250
+grapes,2024-07-05,Tamil Nadu,10,80,11000
+watermelon,2017-01-26,Maharashtra,1,6,687.25
+watermelon,2024-06-19,Tamil Nadu,17,20,2000
+watermelon,2024-06-26,Tamil Nadu,16,20,2000
+watermelon,2024-07-05,Tamil Nadu,14,20,2000
+kharbooza,2015-11-19,Maharashtra,1,60,1750
+kharbooza,2024-06-19,Tamil Nadu,9,30,3600
+kharbooza,2024-06-26,Tamil Nadu,7,32,3650
+kharbooza,2024-07-05,Tamil Nadu,6,30.5,3700
+cashew,2015-06-12,Goa,1,10.1,10100
+cauliflower,2015-10-12,Telangana,1,18,1000
+cauliflower,2015-12-05,Andhra Pradesh,1,12,1000
+cauliflower,2015-12-12,Andhra Pradesh,1,12,1000
+cauliflower,2024-06-19,Tamil Nadu,55,40,4000
+cauliflower,2024-06-26,Tamil Nadu,55,40,3750
+cauliflower,2024-07-05,Tamil Nadu,57,50,3500
+cauliflower,2025-12-26,Nagaland,1,50,3000
+cabbage,2015-10-12,Telangana,1,10,600
+cabbage,2024-06-19,Tamil Nadu,70,43.5,3500
+cabbage,2024-06-26,Tamil Nadu,71,45,3250
+cabbage,2024-07-05,Tamil Nadu,69,48,3000
+cabbage,2025-11-19,Nagaland,2,0.32,3000
+cabbage,2025-12-26,Nagaland,1,40,3000
+leafy-vegetables,2017-03-06,Maharashtra,18,6,146.75
+leafy-vegetables,2017-03-13,Maharashtra,8,3,164.25
+leafy-vegetables,2017-03-20,Maharashtra,15,7,187.5
+leafy-vegetables,2017-03-27,Maharashtra,15,6,200
+leafy-vegetables,2017-05-19,Maharashtra,13,9,200
+leafy-vegetables,2017-06-26,Maharashtra,9,8,337.5
+leafy-vegetables,2017-11-06,Maharashtra,11,11,258.5
+leafy-vegetables,2017-11-13,Maharashtra,13,9,239.75
+leafy-vegetables,2017-11-20,Maharashtra,16,9.5,200
+leafy-vegetables,2017-11-27,Maharashtra,12,7.5,168
+leafy-vegetables,2018-02-12,Maharashtra,13,7,153
+leafy-vegetables,2018-02-26,Maharashtra,13,5,178.5
+leafy-vegetables,2018-03-05,Maharashtra,12,4,178.5
+leafy-vegetables,2018-03-19,Maharashtra,13,7,250
+leafy-vegetables,2018-03-26,Maharashtra,12,4.5,262.5
+leafy-vegetables,2018-08-27,Maharashtra,16,6.5,225
+leafy-vegetables,2018-11-19,Maharashtra,15,9,225
+leafy-vegetables,2019-05-06,Maharashtra,14,7.5,300
+leafy-vegetables,2019-08-12,Maharashtra,11,12,410
+leafy-vegetables,2019-08-26,Maharashtra,16,9.5,475
+leafy-vegetables,2020-04-13,Maharashtra,1,10,300
+leafy-vegetables,2020-07-27,Maharashtra,11,15,400
+leafy-vegetables,2020-10-05,Maharashtra,10,12,362.5
+leafy-vegetables,2020-12-26,Maharashtra,14,5,237.5
+leafy-vegetables,2021-02-19,Maharashtra,15,5,225
+leafy-vegetables,2021-04-12,Maharashtra,16,7,250
+leafy-vegetables,2021-07-05,Maharashtra,13,8,300
+leafy-vegetables,2021-09-06,Maharashtra,12,7,325
+leafy-vegetables,2021-09-13,Maharashtra,13,9,300
+leafy-vegetables,2021-11-19,Maharashtra,17,8,350
+leafy-vegetables,2021-12-27,Maharashtra,14,11,300
+leafy-vegetables,2022-05-12,Maharashtra,9,9,400
+leafy-vegetables,2022-08-26,Maharashtra,14,11.5,525
+leafy-vegetables,2022-09-05,Maharashtra,11,9,537.5
+leafy-vegetables,2022-09-12,Maharashtra,1,10,537.5
+leafy-vegetables,2022-09-19,Maharashtra,10,11,537.5
+leafy-vegetables,2022-09-26,Maharashtra,8,10,537.5
+leafy-vegetables,2022-12-05,Maharashtra,4,5.5,277
+leafy-vegetables,2022-12-26,Maharashtra,8,6.5,277
+leafy-vegetables,2023-01-05,Maharashtra,1,12,254
+leafy-vegetables,2023-03-06,Maharashtra,15,7,253.75
+leafy-vegetables,2023-10-05,Maharashtra,18,20,462.5
+leafy-vegetables,2023-10-26,Maharashtra,19,14,487.5
+leafy-vegetables,2023-11-13,Maharashtra,9,17,406.25
+leafy-vegetables,2024-01-26,Maharashtra,6,6,326.25
+leafy-vegetables,2024-02-12,Maharashtra,15,7,475
+leafy-vegetables,2024-02-19,Maharashtra,10,6,500
+leafy-vegetables,2024-04-12,Maharashtra,1,4,500
+leafy-vegetables,2024-04-19,Maharashtra,17,8,525
+leafy-vegetables,2024-05-27,Maharashtra,15,16,525
+leafy-vegetables,2024-08-19,Maharashtra,11,22,600
+leafy-vegetables,2025-01-13,Maharashtra,15,9,375
+leafy-vegetables,2025-09-05,Maharashtra,15,10,728.25
+leafy-vegetables,2025-09-26,Maharashtra,13,27,700
+leafy-vegetables,2026-03-19,Maharashtra,13,9,400
+leafy-vegetables,2026-03-26,Maharashtra,13,8,400
+leafy-vegetables,2026-04-20,Maharashtra,20,10,400
+leafy-vegetables,2026-07-13,Maharashtra,13,15,712.5
+tomato,2024-06-19,Tamil Nadu,89,70,2500
+tomato,2024-06-26,Tamil Nadu,89,60,2550
+tomato,2024-07-05,Tamil Nadu,89,40,2600
+tomato,2025-12-26,Nagaland,1,60,3625
+ladys-finger,2024-02-05,Andaman and Nicobar,1,60,2785
+ladys-finger,2024-04-12,Andaman and Nicobar,1,50,1432.5
+ladys-finger,2024-04-26,Andaman and Nicobar,1,50,1432.5
+ladys-finger,2024-06-19,Tamil Nadu,89,35,2200
+ladys-finger,2024-06-26,Tamil Nadu,89,40,2100
+ladys-finger,2024-07-05,Tamil Nadu,88,35,2200
+ladys-finger,2025-11-12,Nagaland,2,25.25,4100
+ladys-finger,2025-11-26,Nagaland,1,50,4050
+ladys-finger,2025-12-26,Nagaland,1,40,4300
+brinjal,2024-02-05,Andaman and Nicobar,1,80,8250
+brinjal,2024-04-26,Andaman and Nicobar,1,50,7500
+brinjal,2024-06-19,Tamil Nadu,89,45,4500
+brinjal,2024-06-26,Tamil Nadu,89,50,4250
+brinjal,2024-07-05,Tamil Nadu,88,55,4000
+brinjal,2025-11-12,Nagaland,1,35,3050
+brinjal,2025-11-26,Goa,1,0.25,2500
+brinjal,2025-11-26,Nagaland,1,30,3000
+brinjal,2025-12-05,Nagaland,1,30,2825
+brinjal,2025-12-12,Goa,1,0.28,2500
+brinjal,2025-12-12,Nagaland,1,30,2825
+brinjal,2025-12-26,Nagaland,2,37.5,2825
+brinjal,2026-01-05,Nagaland,1,30,2700
+green-chillies,2024-02-05,Andaman and Nicobar,1,350,18000
+green-chillies,2024-04-12,Andaman and Nicobar,1,250,9175
+green-chillies,2024-04-26,Andaman and Nicobar,1,250,9175
+green-chillies,2024-06-19,Tamil Nadu,87,70,6000
+green-chillies,2024-06-26,Tamil Nadu,89,60,5500
+green-chillies,2024-07-05,Tamil Nadu,88,70,5000
+green-chillies,2025-11-12,Nagaland,1,90,8290
+green-chillies,2025-11-19,Goa,1,0.43,4700
+green-chillies,2025-11-26,Goa,1,43,4700
+green-chillies,2025-11-26,Nagaland,2,40.5,8250
+green-chillies,2025-12-12,Nagaland,2,45.45,8100
+green-chillies,2025-12-19,Nagaland,2,45.41,8050
+green-chillies,2025-12-26,Nagaland,2,80,8000
+green-chillies,2026-01-12,Nagaland,1,80,8000
+gourd-pumpkin,2015-10-12,Telangana,1,11,525
+gourd-pumpkin,2015-12-19,Andhra Pradesh,1,10,1300
+gourd-pumpkin,2024-02-05,Andaman and Nicobar,1,60,2000
+gourd-pumpkin,2024-04-12,Andaman and Nicobar,1,50,1040
+gourd-pumpkin,2024-04-26,Andaman and Nicobar,1,40,1040
+gourd-pumpkin,2024-06-19,Tamil Nadu,86,25,2000
+gourd-pumpkin,2024-06-26,Tamil Nadu,87,20,2000
+gourd-pumpkin,2024-07-05,Tamil Nadu,84,22,2000
+gourd-pumpkin,2025-11-12,Nagaland,1,30,2475
+gourd-pumpkin,2025-11-19,Nagaland,1,35,2450
+gourd-pumpkin,2025-11-26,Nagaland,1,30,2400
+gourd-pumpkin,2025-12-05,Nagaland,1,35,2450
+gourd-pumpkin,2025-12-12,Nagaland,1,35,1242.5
+parwal-kundru,2024-02-05,Andaman and Nicobar,1,80,4045
+parwal-kundru,2024-04-12,Andaman and Nicobar,1,90,4045
+parwal-kundru,2024-04-26,Andaman and Nicobar,1,60,4045
+beans,2024-06-19,Tamil Nadu,81,48,3000
+beans,2024-06-26,Tamil Nadu,81,48,3000
+beans,2024-07-05,Tamil Nadu,79,50,3000
+green-peas,2024-06-19,Tamil Nadu,7,200,16000
+green-peas,2024-06-26,Tamil Nadu,7,210,17000
+green-peas,2024-07-05,Tamil Nadu,7,200,18000
+onion,2015-10-12,Telangana,1,30,2000
+onion,2024-06-19,Tamil Nadu,87,45,4550
+onion,2024-06-26,Tamil Nadu,87,45,4575
+onion,2024-07-05,Tamil Nadu,87,45,4600
+onion,2025-11-26,Goa,1,0.14,1320
+onion,2025-12-19,Goa,1,0.16,1300
+garlic,2019-09-26,Gujarat,1,223.1,5585.27
+garlic,2019-10-12,Gujarat,1,207.1,5795.27
+garlic,2019-11-05,Gujarat,1,189.1,7412.5
+garlic,2019-11-12,Gujarat,1,193.1,7500
+garlic,2024-06-19,Tamil Nadu,38,240,26000
+garlic,2024-06-26,Tamil Nadu,39,240,26500
+garlic,2024-07-05,Tamil Nadu,38,240,27000
+carrot,2015-10-12,Telangana,1,35,2200
+carrot,2024-06-19,Tamil Nadu,73,64,8000
+carrot,2024-06-26,Tamil Nadu,72,68,8000
+carrot,2024-07-05,Tamil Nadu,70,70,8000
+radish,2014-08-05,Maharashtra,3,6,1050
+radish,2014-08-12,Maharashtra,3,10,1050
+radish,2014-09-05,Maharashtra,5,7,1025
+radish,2014-09-12,Maharashtra,4,8.5,1000
+radish,2014-09-19,Maharashtra,5,10,1000
+radish,2014-10-13,Maharashtra,5,6,825
+radish,2015-04-06,Maharashtra,5,6,400.5
+radish,2015-04-27,Maharashtra,6,6,352
+radish,2015-06-05,Maharashtra,1,8,238.75
+radish,2015-06-12,Maharashtra,2,8.5,238.75
+radish,2015-07-06,Maharashtra,3,6,265.75
+radish,2015-07-20,Maharashtra,5,8,265.75
+radish,2015-07-27,Maharashtra,5,6,265.75
+radish,2015-10-19,Maharashtra,5,8,456.25
+radish,2016-02-05,Maharashtra,7,10,575
+radish,2016-02-26,Maharashtra,6,9.5,675
+radish,2016-07-12,Maharashtra,2,8.5,1100
+radish,2016-08-19,Maharashtra,7,23,743
+radish,2016-09-26,Maharashtra,5,9,602.25
+radish,2016-10-05,Maharashtra,8,15,583.5
+radish,2016-12-05,Maharashtra,7,11,454
+radish,2017-01-05,Maharashtra,9,20,500
+radish,2017-03-20,Maharashtra,8,14,525
+radish,2017-05-19,Maharashtra,6,13,600
+radish,2017-07-12,Maharashtra,3,17,880
+radish,2017-07-26,Maharashtra,6,18.5,946.25
+radish,2017-10-12,Maharashtra,7,22,883.75
+radish,2017-11-06,Maharashtra,3,10,739.25
+radish,2017-11-27,Maharashtra,7,20,502.5
+radish,2018-02-19,Maharashtra,8,14,300
+radish,2018-03-19,Maharashtra,7,10,317.5
+radish,2018-07-19,Maharashtra,3,8,432.75
+radish,2018-08-06,Maharashtra,7,10,379.75
+radish,2018-09-12,Maharashtra,5,10,220.75
+radish,2018-09-19,Maharashtra,8,11,220.75
+radish,2018-12-19,Maharashtra,9,12,354.5
+radish,2018-12-26,Maharashtra,9,14,355
+radish,2019-01-26,Maharashtra,5,11,355
+radish,2019-02-26,Maharashtra,7,15,355
+radish,2019-04-12,Maharashtra,5,12,355
+radish,2019-04-19,Maharashtra,5,9,181.5
+radish,2019-04-26,Maharashtra,5,9,181.5
+radish,2019-08-26,Maharashtra,6,11,540.75
+radish,2019-09-19,Maharashtra,9,18,812.5
+radish,2019-10-05,Maharashtra,6,15,812.5
+radish,2019-10-26,Maharashtra,5,9,737.5
+radish,2020-01-06,Maharashtra,11,20,600
+radish,2020-01-20,Maharashtra,9,15,600
+radish,2020-01-27,Maharashtra,6,10,650
+radish,2020-06-05,Maharashtra,1,15,800
+radish,2020-06-12,Maharashtra,4,10,850
+radish,2020-07-13,Maharashtra,3,11,725
+radish,2020-07-27,Maharashtra,3,7,750
+radish,2020-08-19,Maharashtra,4,12,775
+radish,2020-09-12,Maharashtra,7,22,762.5
+radish,2020-09-19,Maharashtra,3,10,625
+radish,2020-10-05,Maharashtra,5,22,539.25
+radish,2020-12-26,Maharashtra,8,7,575
+radish,2021-02-12,Maharashtra,12,18.5,414
+radish,2021-03-12,Maharashtra,11,13,359.5
+radish,2021-04-19,Maharashtra,8,8.5,281
+radish,2021-04-26,Maharashtra,7,10,203.5
+radish,2021-08-19,Maharashtra,9,8,418
+radish,2021-09-06,Maharashtra,6,8.5,505
+radish,2021-09-13,Maharashtra,7,9,505
+radish,2021-10-12,Maharashtra,7,10,750
+radish,2021-10-26,Maharashtra,7,11,850
+radish,2022-04-05,Maharashtra,9,17,900
+radish,2022-04-12,Maharashtra,12,13.5,900
+radish,2022-05-05,Maharashtra,5,11,832.5
+radish,2022-07-12,Maharashtra,4,11,668.25
+radish,2022-07-19,Maharashtra,8,22,705.75
+radish,2022-07-26,Maharashtra,7,12,1000
+radish,2022-08-05,Maharashtra,7,12,1000
+radish,2022-08-26,Maharashtra,6,12,1004.25
+radish,2022-09-05,Maharashtra,5,10,1004.25
+radish,2022-09-12,Maharashtra,1,10,1000
+radish,2022-09-19,Maharashtra,3,10,750
+radish,2022-09-26,Maharashtra,3,30,779.25
+radish,2022-12-05,Maharashtra,1,9,930.5
+radish,2022-12-26,Maharashtra,6,9.5,930.5
+radish,2023-01-12,Maharashtra,11,10,800
+radish,2023-02-27,Maharashtra,11,13,500
+radish,2023-03-06,Maharashtra,10,8.5,503
+radish,2023-03-13,Maharashtra,9,10,531.5
+radish,2023-03-20,Maharashtra,10,14.5,462.5
+radish,2023-05-05,Maharashtra,5,10,506
+radish,2023-05-12,Maharashtra,8,11.5,506
+radish,2023-09-12,Maharashtra,7,22,511
+radish,2023-09-19,Maharashtra,6,16,511
+radish,2024-02-12,Maharashtra,7,10,1000
+radish,2024-02-19,Maharashtra,5,11,1000
+radish,2024-02-26,Maharashtra,5,9,1000
+radish,2024-03-05,Maharashtra,9,18,1000
+radish,2024-06-19,Tamil Nadu,83,42,3000
+radish,2024-06-26,Tamil Nadu,82,44,3000
+radish,2024-07-05,Tamil Nadu,80,40,3000
+radish,2024-09-12,Maharashtra,10,27.5,1250
+radish,2025-01-20,Maharashtra,9,20,1025
+radish,2025-02-19,Maharashtra,10,11.5,1000
+radish,2025-02-26,Maharashtra,8,17,1000
+radish,2025-08-19,Maharashtra,7,15,1715
+radish,2025-08-26,Maharashtra,11,12,1715
+radish,2025-09-26,Maharashtra,7,35,1615
+potato,2015-10-12,Telangana,1,14,900
+potato,2024-06-19,Tamil Nadu,78,46,5000
+potato,2024-06-26,Tamil Nadu,78,47,5000
+potato,2024-07-05,Tamil Nadu,77,48,5000
+potato,2025-11-19,Goa,1,0.18,1500
+potato,2025-12-05,Goa,1,0.17,1475
+potato,2025-12-05,Nagaland,1,50,2400
+potato,2025-12-26,Nagaland,1,25,2225
+tur-dal,2022-01-26,Karnataka,1,1,5600
+ginger,2024-06-19,Tamil Nadu,70,180,16000
+ginger,2024-06-26,Tamil Nadu,71,177,16000
+ginger,2024-07-05,Tamil Nadu,69,170,16000
+turmeric,2015-03-19,Meghalaya,1,800,22000
+turmeric,2015-04-20,Meghalaya,1,800,22000
+turmeric,2017-01-05,Meghalaya,1,900,22000
+black-pepper,2015-03-05,Meghalaya,1,1350,90000
+black-pepper,2015-04-20,Meghalaya,1,1300,90000
+tamarind,2024-06-19,Tamil Nadu,24,105,8000
+tamarind,2024-06-26,Tamil Nadu,25,100,9000
+tamarind,2024-07-05,Tamil Nadu,24,100,10000

@@ -134,7 +134,7 @@ export default function MethodPage() {
                   className="text-body font-body text-default-font"
                 >
                   Retail prices from the Department of Consumer Affairs, and
-                  mandi prices and arrivals from Agmarknet.
+                  mandi prices from Agmarknet, read through data.gov.in.
                 </span>
               </div>
             </div>
@@ -157,10 +157,12 @@ export default function MethodPage() {
                 <span
                   className="text-body font-body text-default-font"
                 >
-                  For each commodity, take the median across reporting centres,
-                  average it over the month, and compare with last month. CPI
-                  averages weekly quotes, so the month&#39;s mean is used, not
-                  its last day.
+                  DoCA&#39;s all-India average retail price is used as it is:
+                  average it over the month and compare with last month. Mandi
+                  prices are compared market by market: each market&#39;s average
+                  this month against its own average last month, taking the
+                  median of those changes. CPI averages weekly quotes, so the
+                  month&#39;s mean is used, not its last day.
                 </span>
               </div>
             </div>
@@ -183,9 +185,12 @@ export default function MethodPage() {
                 <span
                   className="text-body font-body text-default-font"
                 >
-                  One ridge regression per covered item links its retail change,
-                  mandi change and arrivals to the item&#39;s monthly index
-                  change, with a dummy for each calendar month.
+                  For each item with mandi prices, a ridge regression links its
+                  monthly index change to its mandi change and its own index
+                  change the month before, with a dummy for each calendar month.
+                  Items with a DoCA price but no mandi feed, such as milk, take
+                  their retail price change as it is. The backtest fills them in
+                  as in step 4, because there are no past retail prices.
                 </span>
               </div>
             </div>
@@ -208,8 +213,11 @@ export default function MethodPage() {
                 <span
                   className="text-body font-body text-default-font"
                 >
-                  Items like prepared meals and spices use the average change
-                  for that calendar month over the last 3 years.
+                  Items like prepared meals and spices use a ridge regression on
+                  their own index change the month before, with a dummy for each
+                  calendar month, so a run of rises or falls carries over. Until
+                  an item has 36 months to fit on, it uses its average change for
+                  that calendar month over the last 3 years.
                 </span>
               </div>
             </div>
@@ -234,7 +242,9 @@ export default function MethodPage() {
                 >
                   Each item&#39;s change is weighted with the CPI 2024 weights
                   to give the food index&#39;s monthly change, and from it the
-                  year-on-year rate.
+                  year-on-year rate. The likely range around it is an 80%
+                  interval: the official figure should fall inside it in 4
+                  months out of 5.
                 </span>
               </div>
             </div>
@@ -305,7 +315,7 @@ export default function MethodPage() {
                   <span
                     className="w-60 flex-none text-body font-body text-default-font"
                   >
-                    1st of the next month
+                    1st of the next month, 9 AM IST
                   </span>
                   <span
                     className="grow shrink-0 basis-0 text-body font-body text-default-font"
@@ -324,7 +334,7 @@ export default function MethodPage() {
                   <span
                     className="w-60 flex-none text-body font-body text-default-font"
                   >
-                    10th of the next month
+                    10th of the next month, 9 AM IST
                   </span>
                   <span
                     className="grow shrink-0 basis-0 text-body font-body text-default-font"
@@ -391,12 +401,13 @@ export default function MethodPage() {
                   <span
                     className="grow shrink-0 basis-0 text-body font-body text-default-font"
                   >
-                    Daily retail prices of 38 food items from 566 centres
+                    Daily all-India average retail prices of 42 commodities, 37
+                    of them used for 35 items
                   </span>
                   <span
                     className="w-[220px] flex-none text-body font-body text-default-font"
                   >
-                    Main input
+                    Items with no mandi price, such as milk and eggs
                   </span>
                 </div>
                 <div
@@ -413,18 +424,18 @@ export default function MethodPage() {
                     <span
                       className="text-caption font-caption text-subtext-color"
                     >
-                      Ministry of Agriculture
+                      Ministry of Agriculture, through data.gov.in
                     </span>
                   </div>
                   <span
                     className="grow shrink-0 basis-0 text-body font-body text-default-font"
                   >
-                    Daily mandi minimum, maximum and modal prices, and arrivals
+                    Daily minimum, maximum and modal prices from each mandi
                   </span>
                   <span
                     className="w-[220px] flex-none text-body font-body text-default-font"
                   >
-                    Early signal of supply shocks
+                    Main input, for the 59 items with mandi prices
                   </span>
                 </div>
                 <div
@@ -442,7 +453,8 @@ export default function MethodPage() {
                   <span
                     className="grow shrink-0 basis-0 text-body font-body text-default-font"
                   >
-                    CPI index and inflation by group and subgroup
+                    The food index and its 138 item indices, on the 2024 base and
+                    the old 2012 base
                   </span>
                   <span
                     className="w-[220px] flex-none text-body font-body text-default-font"
@@ -459,74 +471,18 @@ export default function MethodPage() {
                     <span
                       className="text-body-bold font-body-bold text-default-font"
                     >
-                      eSankhyiki downloads
+                      Agmarknet archive
                     </span>
                     <span
                       className="text-caption font-caption text-subtext-color"
                     >
-                      MoSPI
+                      Ministry of Agriculture, through data.gov.in
                     </span>
                   </div>
                   <span
                     className="grow shrink-0 basis-0 text-body font-body text-default-font"
                   >
-                    Item-wise and state-wise CPI indices
-                  </span>
-                  <span
-                    className="w-[220px] flex-none text-body font-body text-default-font"
-                  >
-                    Item-level targets
-                  </span>
-                </div>
-                <div
-                  className="flex w-full items-start gap-3 border-t border-solid border-neutral-border py-2.5"
-                >
-                  <div
-                    className="flex w-[220px] flex-none flex-col items-start"
-                  >
-                    <span
-                      className="text-body-bold font-body-bold text-default-font"
-                    >
-                      CEDA Daily Food Prices
-                    </span>
-                    <span
-                      className="text-caption font-caption text-subtext-color"
-                    >
-                      Ashoka University
-                    </span>
-                  </div>
-                  <span
-                    className="grow shrink-0 basis-0 text-body font-body text-default-font"
-                  >
-                    Retail and wholesale prices of 22 commodities since 2009
-                  </span>
-                  <span
-                    className="w-[220px] flex-none text-body font-body text-default-font"
-                  >
-                    Training history
-                  </span>
-                </div>
-                <div
-                  className="flex w-full items-start gap-3 border-t border-solid border-neutral-border py-2.5"
-                >
-                  <div
-                    className="flex w-[220px] flex-none flex-col items-start"
-                  >
-                    <span
-                      className="text-body-bold font-body-bold text-default-font"
-                    >
-                      CEDA Agmarknet
-                    </span>
-                    <span
-                      className="text-caption font-caption text-subtext-color"
-                    >
-                      Ashoka University
-                    </span>
-                  </div>
-                  <span
-                    className="grow shrink-0 basis-0 text-body font-body text-default-font"
-                  >
-                    Cleaned mandi prices since 2001 and arrivals since 2000
+                    Past mandi prices on 4 sampled days a month since 2014
                   </span>
                   <span
                     className="w-[220px] flex-none text-body font-body text-default-font"
@@ -539,9 +495,37 @@ export default function MethodPage() {
             <span
               className="text-body font-body text-subtext-color"
             >
-              History from the Ashoka University mirrors is used for
-              non-commercial research, cited as CEDA Agri Market Data
-              (CEDA-AMD).
+              Mandi prices are published by the Ministry of Agriculture and
+              Farmers Welfare and sourced from the Open Government Data (OGD)
+              Platform India:{" "}
+              <a
+                href="https://data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-700 underline hover:no-underline"
+              >
+                Current Daily Price of Various Commodities from Various Markets
+                (Mandi)
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://www.data.gov.in/resource/variety-wise-daily-market-prices-data-commodity"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-700 underline hover:no-underline"
+              >
+                Variety-wise Daily Market Prices Data of Commodity
+              </a>
+              . They are used under the{" "}
+              <a
+                href="https://data.gov.in/government-open-data-license-india"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-700 underline hover:no-underline"
+              >
+                Government Open Data License – India
+              </a>
+              .
             </span>
           </div>
           <div
@@ -565,9 +549,11 @@ export default function MethodPage() {
             >
               FoodPulse models each item&#39;s month-on-month change, which
               behaves the same way across both series. Item models are trained
-              on the long old-series history from 2013 to 2024, checked against
-              the 2025 overlap using MoSPI&#39;s linking factor, and combined
-              with the new 2024 weights.
+              on both series from 2014 to the latest month, with the old series
+              linked to the new one with MoSPI&#39;s linking formula over the
+              2025 overlap. January 2025, where the two series join, is left
+              out, because its change isn&#39;t a real price change. The items
+              are combined with the new 2024 weights.
             </p>
           </div>
           <div
@@ -706,10 +692,12 @@ export default function MethodPage() {
               tabIndex={0}
               role="region"
               aria-label="Model changes, table"
-              className="flex w-full flex-col items-start overflow-x-auto"
+              className="@container flex w-full flex-col items-start overflow-x-auto"
             >
+              {/* Narrower than 640px (phones, and tablets beside the side menu) each row wraps: version
+                  and start on one line, the change below them. */}
               <div
-                className="flex w-full min-w-[520px] flex-col items-start"
+                className="flex w-full min-w-[520px] flex-col items-start @max-[640px]:min-w-0"
               >
                 <div
                   className="flex w-full items-center gap-3 py-2"
@@ -720,18 +708,18 @@ export default function MethodPage() {
                     Version
                   </span>
                   <span
-                    className="w-[220px] flex-none text-body font-body text-subtext-color"
+                    className="w-[220px] flex-none text-body font-body text-subtext-color @max-[640px]:w-auto"
                   >
                     From
                   </span>
                   <span
-                    className="grow shrink-0 basis-0 text-body font-body text-subtext-color"
+                    className="grow shrink-0 basis-0 text-body font-body text-subtext-color @max-[640px]:hidden"
                   >
                     Change
                   </span>
                 </div>
                 <div
-                  className="flex w-full items-start gap-3 border-t border-solid border-neutral-border py-2.5"
+                  className="flex w-full items-start gap-3 border-t border-solid border-neutral-border py-2.5 @max-[640px]:flex-wrap @max-[640px]:gap-y-1"
                 >
                   <span
                     className="w-[120px] flex-none text-body-bold font-body-bold text-default-font"
@@ -739,15 +727,16 @@ export default function MethodPage() {
                     ridge-v1
                   </span>
                   <span
-                    className="w-[220px] flex-none text-body font-body text-default-font"
+                    className="w-[220px] flex-none text-body font-body text-default-font @max-[640px]:w-auto"
                   >
-                    March 2027 nowcast
+                    January 2027 nowcast
                   </span>
                   <span
-                    className="grow shrink-0 basis-0 text-body font-body text-default-font"
+                    className="grow shrink-0 basis-0 text-body font-body text-default-font @max-[640px]:basis-full"
                   >
-                    First live model: ridge bridge per item, seasonal average
-                    for uncovered items
+                    First live model: ridge bridge per item on mandi prices,
+                    retail change for items with only a retail feed, and a
+                    seasonal ridge for items without daily prices
                   </span>
                 </div>
               </div>

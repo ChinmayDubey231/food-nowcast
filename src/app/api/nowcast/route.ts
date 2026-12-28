@@ -2,8 +2,13 @@
 // The month, figures, release date and sources come from src/data/home.ts, so the JSON's
 // figures always match the Home page.
 // The sample-data date comes from src/data/site.ts, like the site's own sample notice.
+// With FOODPULSE_DATA=pipeline, the figures come straight from the latest nowcast in pipeline-data/
+// instead, with the same keys (nowcastJson in src/lib/pipeline/home.ts).
 import { home } from "@/data/home";
 import { site } from "@/data/site";
+import { nowcastJson } from "@/lib/pipeline/home";
+import { pipelineData } from "@/lib/pipeline/load";
+import { dataMode } from "@/lib/pipeline/mode";
 
 export const dynamic = "force-static";
 
@@ -59,6 +64,7 @@ function isoDate(text: string): string {
 }
 
 export function GET() {
+  if (dataMode() === "pipeline") return Response.json(nowcastJson(pipelineData()));
   return Response.json({
     sample: true,
     note: `Sample data until ${site.sampleDataUntil}. Not an official statistic.`,

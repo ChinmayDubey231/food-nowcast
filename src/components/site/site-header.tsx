@@ -11,13 +11,16 @@ import { isActive, pages, site } from "@/data/site";
 import { LogoMark } from "./logo";
 import { ThemeChoice, ThemeSwitch } from "./theme-switch";
 
+/** The tag beside the logo: "sample" with the sample files, "practice" with practice nowcasts, null with live data. */
+export type DataTag = "sample" | "practice" | null;
+
 /**
  * Header for every page.
- * - Wider than 900px: logo, Sample tag, page tabs and theme switch on one row.
+ * - Wider than 900px: logo, data tag, page tabs and theme switch on one row.
  * - 600 to 900px: the page tabs move onto their own row.
- * - Below 600px: logo, Sample tag and a menu button. The menu holds the pages and the theme choice.
+ * - Below 600px: logo, data tag and a menu button. The menu holds the pages and the theme choice.
  */
-export function SiteHeader() {
+export function SiteHeader({ tag }: { tag: DataTag }) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = React.useState(false);
@@ -42,10 +45,11 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <SampleTag />
+        {/* With no tag, the spacer keeps the tabs and theme switch on the right. */}
+        {tag ? <DataTagPill tag={tag} /> : <span className="mr-auto" />}
 
         <nav
-          aria-label="Pages"
+          aria-label="Main"
           className="order-last flex w-full items-center gap-1 overflow-x-auto rounded-full border border-solid border-neutral-border bg-card p-1 min-[900px]:order-none min-[900px]:w-auto max-[599px]:hidden"
         >
           {pages.map((p) => {
@@ -92,7 +96,7 @@ export function SiteHeader() {
             transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="w-full rounded-[20px] border border-solid border-neutral-border bg-card p-2 shadow-[0_18px_40px_-24px_rgba(15,36,24,0.45)] min-[600px]:hidden"
           >
-            <nav aria-label="Pages" className="flex flex-col gap-0.5">
+            <nav aria-label="Main" className="flex flex-col gap-0.5">
               {pages.map((p) => {
                 const active = isActive(pathname, p.href);
                 return (
@@ -120,8 +124,17 @@ export function SiteHeader() {
   );
 }
 
-/** Small "Sample" tag. Hover or focus shows how long the sample data runs. */
-function SampleTag() {
+const TAGS = {
+  sample: { label: "Sample", tip: `Sample data until ${site.sampleDataUntil}` },
+  practice: { label: "Practice", tip: "Practice nowcasts, not published" },
+} as const;
+
+/**
+ * Small "Sample" or "Practice" tag. Hover or focus says what the figures are. Below 600px the tip
+ * lines up with the tag's right edge: from its left edge it would run past a 320px screen, and
+ * even hidden it would make the page scroll sideways.
+ */
+function DataTagPill({ tag }: { tag: NonNullable<DataTag> }) {
   const tipId = React.useId();
   return (
     <span className="group relative mr-auto min-[900px]:mr-auto">
@@ -130,14 +143,14 @@ function SampleTag() {
         aria-describedby={tipId}
         className="flex items-center rounded-full bg-warning-100 px-2.5 py-1 text-caption-bold text-warning-800"
       >
-        Sample
+        {TAGS[tag].label}
       </button>
       <span
         id={tipId}
         role="tooltip"
-        className="pointer-events-none absolute left-0 top-[calc(100%+6px)] z-20 whitespace-nowrap rounded-lg bg-[#16201a] px-2.5 py-1.5 text-caption text-white opacity-0 shadow-md transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 dark:bg-[#e4eae5] dark:text-[#16201a]"
+        className="pointer-events-none absolute left-0 top-[calc(100%+6px)] max-[599px]:left-auto max-[599px]:right-0 z-20 whitespace-nowrap rounded-lg bg-[#16201a] px-2.5 py-1.5 text-caption text-white opacity-0 shadow-md transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 dark:bg-[#e4eae5] dark:text-[#16201a]"
       >
-        Sample data until {site.sampleDataUntil}
+        {TAGS[tag].tip}
       </span>
     </span>
   );

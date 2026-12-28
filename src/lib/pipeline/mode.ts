@@ -1,6 +1,6 @@
 // Where the site's figures come from: "sample", the hand-written files in src/data/, or
 // "pipeline", the files in pipeline-data/ (read by load.ts). Set FOODPULSE_DATA when building.
-// It stays "sample" until the first live nowcast on 16 Mar 2027.
+// It stays "sample" until the first live nowcast on 16 Jan 2027.
 
 export type DataMode = "sample" | "pipeline";
 

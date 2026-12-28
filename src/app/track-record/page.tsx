@@ -1,8 +1,12 @@
-// Built from the Subframe page "Track record". All figures are sample data, in src/data/track-record.ts.
+// Built from the Subframe page "Track record". The figures are sample data, in src/data/track-record.ts,
+// unless FOODPULSE_DATA=pipeline: then they come from pipeline-data/ (src/lib/pipeline/track-record.ts).
 
 import type { Metadata } from "next";
 
-import { trackRecord } from "@/data/track-record";
+import { trackRecord as sampleTrackRecord } from "@/data/track-record";
+import { pipelineData } from "@/lib/pipeline/load";
+import { dataMode } from "@/lib/pipeline/mode";
+import { buildTrackRecord } from "@/lib/pipeline/track-record";
 
 export const metadata: Metadata = {
   title: "Track record",
@@ -13,7 +17,8 @@ export const metadata: Metadata = {
 const grow = "grow shrink-0 basis-0";
 
 export default function TrackRecordPage() {
-  const { summary, live, backtest, model } = trackRecord;
+  const trackRecord = dataMode() === "pipeline" ? buildTrackRecord(pipelineData()) : sampleTrackRecord;
+  const { summary, live, backtest, model, practice } = trackRecord;
   const officialPath = "M" + backtest.months.map((m) => `${m.x} ${m.officialY}`).join(" L");
 
   return (
@@ -50,9 +55,12 @@ export default function TrackRecordPage() {
       <div className="flex w-full max-w-[1280px] flex-col items-start gap-3 rounded-2xl border border-solid border-neutral-border bg-card px-5 py-5">
         <div className="flex w-full flex-wrap items-center justify-between gap-2">
           <span className="text-heading-3 font-heading-3 text-default-font">Live record</span>
-          <div className="flex items-center rounded-full bg-brand-100 px-2.5 py-1">
-            <span className="text-caption font-caption text-brand-800">Counts towards the score</span>
-          </div>
+          {/* Practice runs never count, so their table has no pill. */}
+          {!practice && (
+            <div className="flex items-center rounded-full bg-brand-100 px-2.5 py-1">
+              <span className="text-caption font-caption text-brand-800">Counts towards the score</span>
+            </div>
+          )}
         </div>
         <div
           tabIndex={0}
@@ -70,6 +78,11 @@ export default function TrackRecordPage() {
               ))}
               <span className="w-[130px] flex-none text-body font-body text-subtext-color">Proof</span>
             </div>
+            {live.length === 0 && (
+              <span className="w-full border-t border-solid border-neutral-border py-3 text-body font-body text-subtext-color">
+                No live months yet. A month appears here once its first nowcast is committed to GitHub.
+              </span>
+            )}
             {live.map((r) => (
               <div key={r.month} className="flex w-full items-center border-t border-solid border-neutral-border py-3">
                 <span className="w-[120px] flex-none text-body-bold font-body-bold text-default-font">{r.month}</span>
@@ -78,7 +91,21 @@ export default function TrackRecordPage() {
                 <span className={`${grow} text-body font-body text-subtext-color`}>{r.final}</span>
                 <span className={`${grow} text-body font-body text-subtext-color`}>{r.official}</span>
                 <span className={`${grow} text-body font-body text-subtext-color`}>{r.miss}</span>
-                <span className="w-[130px] flex-none text-body font-body text-brand-700 underline">{r.proof}</span>
+                {r.proofHref ? (
+                  <a
+                    href={r.proofHref}
+                    className="w-[130px] flex-none text-body font-body text-brand-700 underline"
+                  >
+                    {r.proof}
+                  </a>
+                ) : (
+                  // "practice run" links nowhere, so it isn't styled as a link.
+                  <span
+                    className={`w-[130px] flex-none text-body font-body ${practice ? "text-subtext-color" : "text-brand-700 underline"}`}
+                  >
+                    {r.proof}
+                  </span>
+                )}
               </div>
             ))}
           </div>
@@ -96,22 +123,24 @@ export default function TrackRecordPage() {
             </span>
           </div>
           <div className="flex items-center rounded-full bg-neutral-100 px-[3px] py-[3px]">
-            <div className="flex items-center rounded-full px-3.5 py-1.5">
-              <span className="text-caption font-caption text-default-font">2025</span>
-            </div>
-            <div className="flex items-center rounded-full bg-card px-3.5 py-1.5">
-              <span className="text-caption-bold font-caption-bold text-default-font">2026</span>
-            </div>
-            <div className="flex items-center rounded-full px-3.5 py-1.5">
-              <span className="text-caption font-caption text-default-font">Since 2013</span>
-            </div>
+            {backtest.years.map((y) =>
+              y === backtest.year ? (
+                <div key={y} className="flex items-center rounded-full bg-card px-3.5 py-1.5">
+                  <span className="text-caption-bold font-caption-bold text-default-font">{y}</span>
+                </div>
+              ) : (
+                <div key={y} className="flex items-center rounded-full px-3.5 py-1.5">
+                  <span className="text-caption font-caption text-default-font">{y}</span>
+                </div>
+              ),
+            )}
           </div>
         </div>
         <div
           tabIndex={0}
           role="region"
           aria-label="Backtest, nowcast vs official, chart"
-          className="flex w-full flex-col items-start overflow-x-auto"
+          className="opens-at-end flex w-full flex-col items-start overflow-x-auto"
         >
           <div className="flex w-full min-w-[640px] flex-col items-start relative">
             <svg
@@ -120,15 +149,10 @@ export default function TrackRecordPage() {
               height="1em"
               viewBox="0 0 760 250"
             >
-              {[
-                { y: 29, stroke: "var(--fp-grid)" },
-                { y: 105, stroke: "var(--fp-grid)" },
-                { y: 181, stroke: "var(--fp-axis)" },
-                { y: 218, stroke: "var(--fp-grid)" },
-              ].map(({ y, stroke }) => (
+              {backtest.yLabels.map(({ y, zero }) => (
                 <path
                   key={y}
-                  style={{ stroke }}
+                  style={{ stroke: zero ? "var(--fp-axis)" : "var(--fp-grid)" }}
                   d={`M40 ${y} L752 ${y}`}
                   fill="rgb(0 0 0)"
                   strokeWidth="1"
@@ -234,7 +258,13 @@ export default function TrackRecordPage() {
                 <span className={`${grow} text-body font-body text-subtext-color text-right`}>{r.randomWalk}</span>
                 <span className={`${grow} text-body font-body text-subtext-color text-right`}>{r.seasonal}</span>
                 <span className={`${grow} text-body font-body text-subtext-color text-right`}>{r.rawPrices}</span>
-                <span className="w-24 flex-none text-body font-body text-brand-700 text-right">{r.direction}</span>
+                <span
+                  className={`w-24 flex-none text-body font-body text-right ${
+                    r.direction === "Wrong" ? "text-bad" : "text-brand-700"
+                  }`}
+                >
+                  {r.direction}
+                </span>
               </div>
             ))}
           </div>

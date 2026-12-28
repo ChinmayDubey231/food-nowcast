@@ -1,15 +1,33 @@
 // Built from the Subframe page "Home". All figures are sample data, in src/data/home.ts.
+// With FOODPULSE_DATA=pipeline, the page is built from pipeline-data/ instead
+// (src/lib/pipeline/home.ts).
 import Link from "next/link";
+import { Countdown } from "@/components/fp/countdown";
 import { Button } from "@/components/ui/button";
-import { home, type ChartMonth, type Tone } from "@/data/home";
+import { home as sampleHome, type ChartMonth, type HomeData, type Tone } from "@/data/home";
+import { buildHome } from "@/lib/pipeline/home";
+import { pipelineData } from "@/lib/pipeline/load";
+import { dataMode } from "@/lib/pipeline/mode";
 
-const toneText: Record<Tone, string> = { up: "text-error-500", down: "text-down" };
-const toneBar: Record<Tone, string> = { up: "bg-error-500", down: "bg-down" };
+type BarTone = Tone | "flat";
+
+const toneText: Record<BarTone, string> = { up: "text-error-500", down: "text-down", flat: "text-subtext-color" };
+const toneBar: Record<BarTone, string> = { up: "bg-error-500", down: "bg-down", flat: "bg-neutral-300" };
 
 /** "M x y L x y …" through each month's official value. */
-const officialPath = (months: ChartMonth[]) => "M" + months.map((m) => `${m.x} ${m.officialY}`).join(" L");
+const officialPath = (months: ChartMonth[]) =>
+  months.length ? "M" + months.map((m) => `${m.x} ${m.officialY}`).join(" L") : "";
+
+/** The months that have a nowcast to draw. */
+const withNowcast = (months: ChartMonth[]) =>
+  months.filter((m): m is ChartMonth & { nowcastY: number } => m.nowcastY !== null);
 
 export default function HomePage() {
+  const home = dataMode() === "pipeline" ? buildHome(pipelineData()) : sampleHome;
+  return home ? <Nowcast home={home} /> : <NoNowcast />;
+}
+
+function Nowcast({ home }: { home: HomeData }) {
   const { gauge, heroChart, chart } = home;
   return (
     <>
@@ -44,8 +62,8 @@ export default function HomePage() {
               {home.nowcast}
             </h1>
             <p className="max-w-[560px] font-sans text-[26px] font-[300] leading-[34px] text-[#d8ebdd] mobile:text-[17px] mobile:leading-[25px] mobile:tracking-normal">
-              India&#39;s food inflation for {home.monthLabel}, estimated from daily prices at {home.retailCentres}{" "}
-              retail centres and {home.mandis} mandis before MoSPI publishes.
+              India&#39;s food inflation for {home.monthLabel}, estimated from daily prices {home.pricesFrom} before
+              MoSPI publishes.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1 mobile:hidden">
               <Button asChild variant="light" size="lg" className="flex-none">
@@ -152,7 +170,7 @@ export default function HomePage() {
               >
                 <path
                   style={{ stroke: "var(--fp-line)" }}
-                  d="M0 103 L400 103"
+                  d={`M0 ${heroChart.zeroY} L400 ${heroChart.zeroY}`}
                   fill="rgb(0 0 0)"
                   strokeWidth="1"
                   strokeLinecap="butt"
@@ -166,7 +184,7 @@ export default function HomePage() {
                   strokeLinecap="butt"
                   strokeLinejoin="miter"
                 />
-                {heroChart.months.map((m) => (
+                {withNowcast(heroChart.months).map((m) => (
                   <ellipse
                     key={m.x}
                     style={{ fill: "var(--fp-card)" }}
@@ -205,7 +223,7 @@ export default function HomePage() {
             <div className="fp-light flex flex-col items-start rounded-[18px] bg-[#e9f5ec] px-4 py-3 shadow-[0px_20px_40px_-18px_#00000080] absolute -right-2 top-0 mobile:w-full mobile:flex-none mobile:flex-row mobile:items-center mobile:justify-between mobile:static">
               <span className="text-caption font-caption text-brand-700">MoSPI publishes in</span>
               <span className="font-sans text-[26px] font-[400] leading-[32px] tracking-[-0.02em] text-[#0f2418] mobile:text-heading-3 mobile:font-heading-3">
-                {home.countdown}
+                {home.countdownTo ? <Countdown to={home.countdownTo} initial={home.countdown} /> : home.countdown}
               </span>
             </div>
             {home.movers.map((m, i) => (
@@ -276,15 +294,10 @@ export default function HomePage() {
               height="1em"
               viewBox="0 0 760 250"
             >
-              {[
-                { y: 32, stroke: "var(--fp-grid)" },
-                { y: 112, stroke: "var(--fp-grid)" },
-                { y: 192, stroke: "var(--fp-axis)" },
-                { y: 232, stroke: "var(--fp-grid)" },
-              ].map(({ y, stroke }) => (
+              {chart.grid.map(({ y, zero }) => (
                 <path
                   key={y}
-                  style={{ stroke }}
+                  style={{ stroke: zero ? "var(--fp-axis)" : "var(--fp-grid)" }}
                   d={`M40 ${y} L752 ${y}`}
                   fill="rgb(0 0 0)"
                   strokeWidth="1"
@@ -293,10 +306,12 @@ export default function HomePage() {
                 />
               ))}
               {/* Area under the official line, down to the bottom of the chart */}
-              <path
-                style={{ fill: "color-mix(in srgb, var(--fp-hatch) 45%, transparent)" }}
-                d={`M${chart.months[0].x} 240 L${officialPath(chart.months).slice(1)} L${chart.months[chart.months.length - 1].x} 240 Z`}
-              />
+              {chart.months.length > 0 && (
+                <path
+                  style={{ fill: "color-mix(in srgb, var(--fp-hatch) 45%, transparent)" }}
+                  d={`M${chart.months[0].x} ${areaBottom(chart)} L${officialPath(chart.months).slice(1)} L${chart.months[chart.months.length - 1].x} ${areaBottom(chart)} Z`}
+                />
+              )}
               <path
                 style={{ stroke: "var(--fp-ink)" }}
                 d={officialPath(chart.months)}
@@ -305,7 +320,7 @@ export default function HomePage() {
                 strokeLinecap="butt"
                 strokeLinejoin="miter"
               />
-              {chart.months.map((m) => (
+              {withNowcast(chart.months).map((m) => (
                 <ellipse
                   key={m.x}
                   style={{ fill: "var(--fp-card)" }}
@@ -366,7 +381,7 @@ export default function HomePage() {
             </div>
             <div className="flex items-center gap-1.5">
               <div className="flex h-2.5 w-2.5 flex-none items-start rounded-full bg-brand-600" />
-              <span className="text-caption font-caption text-subtext-color">Live nowcast</span>
+              <span className="text-caption font-caption text-subtext-color">{chart.liveLabel ?? "Live nowcast"}</span>
             </div>
           </div>
         </div>
@@ -403,8 +418,28 @@ export default function HomePage() {
 }
 
 /** Contribution bars start at the zero line (30% along the track): rises go right, falls go left. */
-function barPosition(tone: Tone, width: number) {
-  return { left: `${tone === "up" ? 30 : (30 - width).toFixed(1)}%`, width: `${width}%` };
+function barPosition(tone: BarTone, width: number) {
+  return { left: `${tone === "down" ? (30 - width).toFixed(1) : 30}%`, width: `${width}%` };
+}
+
+/** The shading under the official line stops 8 below the lowest grid line. */
+function areaBottom(chart: HomeData["chart"]) {
+  return Math.max(...chart.grid.map((g) => g.y)) + 8;
+}
+
+/** Before the first nowcast (pipeline-data/ with no nowcast in it). */
+function NoNowcast() {
+  return (
+    <section className="flex w-full max-w-[1280px] flex-col items-start gap-2 rounded-2xl border border-solid border-neutral-border bg-card px-5 py-5">
+      <h1 className="text-heading-2 font-heading-2 text-default-font">No nowcast yet</h1>
+      <p className="text-body font-body text-subtext-color">
+        India&#39;s food inflation nowcast appears here with the first run.
+      </p>
+      <Button asChild variant="link" size="default" className="px-0">
+        <Link href="/track-record">See the backtest</Link>
+      </Button>
+    </section>
+  );
 }
 
 /** Where each floating price card sits beside the hero chart. */
@@ -421,7 +456,7 @@ function MoverCard({
   tone,
   spark,
   position,
-}: (typeof home.movers)[number] & { position: string }) {
+}: HomeData["movers"][number] & { position: string }) {
   const t = moverTone[tone];
   return (
     <div

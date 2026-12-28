@@ -1,8 +1,11 @@
-// SAMPLE DATA for the Drivers page. Replace with the pipeline's output.
+// SAMPLE DATA for the Drivers page. With FOODPULSE_DATA=pipeline, the page is built from
+// pipeline-data/ instead (src/lib/pipeline/drivers.ts), in this same shape.
 // Waterfall coordinates are in the chart's own coordinates (760 x 262). Bar widths
 // in the table are percentages of the track, measured from its zero line.
 
 export type Tone = "up" | "down";
+/** A table row's contribution can also round to 0.00. */
+export type RowTone = Tone | "flat";
 
 export type DriversData = {
   /** Shown in the Month select. */
@@ -10,7 +13,8 @@ export type DriversData = {
   month: string;
   nowcast: string;
   waterfall: {
-    yLabels: { label: string; top: string }[];
+    /** Top to bottom, each with its grid line at y. zero marks the zero line. */
+    yLabels: { label: string; top: string; y: number; zero?: boolean }[];
     /**
      * One bar per item group, left to right. y and height place the bar; connectorY is the
      * level of the line to the next bar; labelTop places the value label (percent of chart height).
@@ -29,16 +33,18 @@ export type DriversData = {
   };
   /** What "Other items" covers. */
   otherItemsNote: string;
-  /** Items with a daily price feed. slug links the name to its item page. */
+  /** The line under the table's title. */
+  tableNote: string;
+  /** Items with a daily price feed. slug links the name to its item page. The Arrivals column shows when rows have arrivals. */
   items: {
     name: string;
     slug?: string;
     weight: string;
     retail: string;
     mandi: string;
-    arrivals: string;
+    arrivals?: string;
     contribution: string;
-    tone: Tone;
+    tone: RowTone;
     width: number;
   }[];
 };
@@ -50,10 +56,10 @@ export const drivers: DriversData = {
 
   waterfall: {
     yLabels: [
-      { label: "+0.6", top: "13.9%" },
-      { label: "+0.4", top: "36.5%" },
-      { label: "+0.2", top: "59%" },
-      { label: "0", top: "81.5%" },
+      { label: "+0.6", top: "13.9%", y: 45 },
+      { label: "+0.4", top: "36.5%", y: 104 },
+      { label: "+0.2", top: "59%", y: 163 },
+      { label: "0", top: "81.5%", y: 222, zero: true },
     ],
     steps: [
       { label: "Tomato", value: "+0.24", tone: "up", y: 152, height: 71, connectorY: 152, labelTop: 49.5 },
@@ -68,6 +74,9 @@ export const drivers: DriversData = {
   },
 
   otherItemsNote: "Other items: potato, sugar and items without a daily price feed (seasonal model)",
+
+  tableNote:
+    "Changes are this month's average against last month's. Arrivals compare mandi supply with the same month's 3-year average.",
 
   items: [
     { name: "Tomato", slug: "tomato", weight: "1.4%", retail: "+18.2%", mandi: "+24.5%", arrivals: "−12%", contribution: "+0.24", tone: "up", width: 70 },

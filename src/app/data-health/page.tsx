@@ -15,7 +15,7 @@ import { dataMode } from "@/lib/pipeline/mode";
 
 export const metadata: Metadata = {
   title: "Data health",
-  description: "Whether each price source reported on time, and which centres are missing.",
+  description: "Whether each price source reported on time, and which days are missing.",
   alternates: { canonical: "/data-health" },
 };
 
@@ -40,9 +40,19 @@ const gapTone: Record<DataHealthData["gaps"][number]["tone"], string> = {
   holiday: "text-ink-2",
 };
 
+/**
+ * The summary banner is green, and turns red when any source is down. A late source keeps it green:
+ * its report is usually just not out yet, and its own row says so.
+ */
+const bannerStyle = {
+  good: { box: "bg-good-bg", ring: "bg-[#c1dcc8]", dot: "bg-brand-600", summary: "text-good-strong", text: "text-brand-800" },
+  bad: { box: "bg-error-50", ring: "bg-[#f3c9bf]", dot: "bg-[#dd6a50]", summary: "text-bad", text: "text-bad" },
+};
+
 export default function DataHealthPage() {
   const dataHealth = dataMode() === "pipeline" ? buildDataHealth(pipelineData()) : sampleDataHealth;
   const { sources, centres, gaps } = dataHealth;
+  const banner = bannerStyle[sources.some((s) => s.status === "down") ? "bad" : "good"];
   return (
     <>
       <div className="flex w-full max-w-[1280px] flex-wrap items-end justify-between px-1 pt-4 gap-4 mobile:pt-2">
@@ -67,12 +77,12 @@ export default function DataHealthPage() {
         </div>
       </div>
 
-      <div className="flex w-full max-w-[1280px] flex-wrap items-center gap-3 rounded-2xl bg-good-bg px-5 py-4">
-        <div className="flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#c1dcc8]">
-          <div className="flex h-3 w-3 flex-none items-start rounded-full bg-brand-600" />
+      <div className={`flex w-full max-w-[1280px] flex-wrap items-center gap-3 rounded-2xl ${banner.box} px-5 py-4`}>
+        <div className={`flex h-5 w-5 flex-none items-center justify-center rounded-full ${banner.ring}`}>
+          <div className={`flex h-3 w-3 flex-none items-start rounded-full ${banner.dot}`} />
         </div>
-        <span className="text-body-bold font-body-bold text-good-strong">{dataHealth.summary}</span>
-        <span className="text-body font-body text-brand-800">Last full ingest {dataHealth.lastIngest}</span>
+        <span className={`text-body-bold font-body-bold ${banner.summary}`}>{dataHealth.summary}</span>
+        <span className={`text-body font-body ${banner.text}`}>Last ingest {dataHealth.lastIngest}</span>
       </div>
 
       <div className="flex w-full max-w-[1280px] flex-col items-start rounded-2xl border border-solid border-neutral-border bg-card px-5 py-2">
@@ -131,7 +141,8 @@ export default function DataHealthPage() {
             aria-label={`${centres.title}, chart`}
             className="flex w-full flex-col items-start overflow-x-auto"
           >
-            <div className="flex w-full min-w-[480px] flex-col items-start gap-1">
+            {/* No minimum width: the bars shrink to fit a phone, with their scale in view. */}
+            <div className="flex w-full flex-col items-start gap-1">
               <div className="flex w-full flex-col items-start relative">
                 <svg
                   className="text-body font-body text-default-font h-auto w-full aspect-[600/164]"
