@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "slug": "chana-whole",
+  "days": [
+    {
+      "date": "2026-12-15",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 6876,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-16",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": null,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-17",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": null,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-18",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 6890,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-19",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 6905,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-20",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 6875,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-21",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 6925,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-22",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 6955,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-23",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 6988,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-24",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 6900,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-25",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 6917.5,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-26",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 6850,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-27",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 6337.5,
+      "arrivals_tonnes": null
+    }
+  ]
+}

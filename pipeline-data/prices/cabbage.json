@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "slug": "cabbage",
+  "days": [
+    {
+      "date": "2026-12-15",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 2000,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-16",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": null,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-17",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": null,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-18",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 2000,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-19",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 2000,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-20",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 2500,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-21",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 1900,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-22",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 1875,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-23",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 1900,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-24",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 1825,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-25",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 2475,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-26",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 2200,
+      "arrivals_tonnes": null
+    },
+    {
+      "date": "2026-12-27",
+      "retail_avg_rs": null,
+      "mandi_modal_median_rs_per_qtl": 2500,
+      "arrivals_tonnes": null
+    }
+  ]
+}

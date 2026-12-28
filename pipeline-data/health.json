@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "last_ingest_at": "2026-12-27T23:47:59+05:30",
+  "sources": [
+    {
+      "id": "agmarknet",
+      "name": "Agmarknet mandi prices",
+      "status": "up",
+      "last_checked_at": "2026-12-27T23:47:59+05:30",
+      "last_success_at": "2026-12-27T23:47:59+05:30",
+      "note": null,
+      "days": [
+        {
+          "date": "2026-12-15",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-16",
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-17",
+          "status": "missing"
+        },
+        {
+          "date": "2026-12-18",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-19",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-20",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-21",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-22",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-23",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-24",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-26",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-27",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "id": "doca-retail",
+      "name": "DoCA retail prices",
+      "status": "up",
+      "last_checked_at": "2026-12-27T23:46:05+05:30",
+      "last_success_at": "2026-12-27T23:46:05+05:30",
+      "note": null,
+      "days": [
+        {
+          "date": "2026-12-15",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-16",
+          "status": "partial"
+        },
+        {
+          "date": "2026-12-17",
+          "status": "partial"
+        },
+        {
+          "date": "2026-12-18",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-19",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-20",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-21",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-22",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-23",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-24",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-26",
+          "status": "complete"
+        },
+        {
+          "date": "2026-12-27",
+          "status": "complete"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "date": "2026-12-17",
+      "source": "doca-retail",
+      "status": "filled",
+      "resolved_on": "2026-12-18",
+      "note": "Prices weren't read on time. They were added later and kept their real ingest time."
+    },
+    {
+      "date": "2026-12-17",
+      "source": "agmarknet",
+      "status": "missing",
+      "resolved_on": null,
+      "note": "No prices were read for this day."
+    },
+    {
+      "date": "2026-12-16",
+      "source": "doca-retail",
+      "status": "filled",
+      "resolved_on": "2026-12-18",
+      "note": "Prices weren't read on time. They were added later and kept their real ingest time."
+    },
+    {
+      "date": "2026-12-16",
+      "source": "agmarknet",
+      "status": "missing",
+      "resolved_on": null,
+      "note": "No prices were read for this day."
+    }
+  ]
+}
