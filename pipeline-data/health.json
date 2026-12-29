@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "last_ingest_at": "2026-12-27T23:47:59+05:30",
+  "last_ingest_at": "2026-12-29T06:18:25+05:30",
   "sources": [
     {
       "id": "agmarknet",
       "name": "Agmarknet mandi prices",
-      "status": "up",
-      "last_checked_at": "2026-12-27T23:47:59+05:30",
-      "last_success_at": "2026-12-27T23:47:59+05:30",
-      "note": null,
+      "status": "late",
+      "last_checked_at": "2026-12-29T06:18:25+05:30",
+      "last_success_at": "2026-12-29T06:18:25+05:30",
+      "note": "No report for 28 Dec.",
       "days": [
         {
           "date": "2026-12-15",
@@ -61,6 +61,10 @@
         {
           "date": "2026-12-27",
           "status": "complete"
+        },
+        {
+          "date": "2026-12-28",
+          "status": "missing"
         }
       ]
     },
@@ -68,8 +72,8 @@
       "id": "doca-retail",
       "name": "DoCA retail prices",
       "status": "up",
-      "last_checked_at": "2026-12-27T23:46:05+05:30",
-      "last_success_at": "2026-12-27T23:46:05+05:30",
+      "last_checked_at": "2026-12-29T06:16:03+05:30",
+      "last_success_at": "2026-12-29T06:16:03+05:30",
       "note": null,
       "days": [
         {
@@ -123,11 +127,29 @@
         {
           "date": "2026-12-27",
           "status": "complete"
+        },
+        {
+          "date": "2026-12-28",
+          "status": "partial"
         }
       ]
     }
   ],
   "gaps": [
+    {
+      "date": "2026-12-28",
+      "source": "doca-retail",
+      "status": "filled",
+      "resolved_on": "2026-12-29",
+      "note": "Prices weren't read on time. They were added later and kept their real ingest time."
+    },
+    {
+      "date": "2026-12-28",
+      "source": "agmarknet",
+      "status": "missing",
+      "resolved_on": null,
+      "note": "No prices were read for this day."
+    },
     {
       "date": "2026-12-17",
       "source": "doca-retail",
