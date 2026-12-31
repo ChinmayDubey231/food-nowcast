@@ -116,7 +116,8 @@ More sources:
 - **Prices:** for each due day, `mandi_modal_median_rs_per_qtl` is the median modal price, in rupees per quintal, over all rows for the item's mandi name. `arrivals_tonnes` is always `null`, because the feed has no arrival quantities. Only the 59 items with mandi names get a prices file, starting from the first saved day. The retail fields are kept as they are.
 - **Too few rows:** a day with fewer than half its usual rows isn't used, and the run exits with an error. The usual number is the median for the same weekday over the 4 weeks before, so this check starts after a week of runs.
 - **Health:** a due day is `complete` if its rows came in before 4 AM the next day. It is `partial` if they came later (a filled gap) or were too few. It is `missing` if no rows had come by the 6 AM retry. The source is `up` when the latest due day can be used, `late` when it can't, and `down` when the day before it couldn't be used either. Other sources in `health.json` are kept.
-- **Errors:** if data.gov.in doesn't answer, the run still records that in `health.json`, and exits with an error. A commodity that can't be read is skipped and named in a note.
+- **Errors:** if data.gov.in doesn't answer, the run still records that in `health.json`, and exits with an error. A commodity that can't be read is tried again after the others. One that still can't be read is named in a note, and the run exits with an error.
+- **Time limit:** a call waits up to 30 seconds for an answer, and the whole read stops after 25 minutes. The rows read by then are saved, and the commodities left out are named in a note.
 
 ## The retail prices
 
@@ -218,11 +219,12 @@ The direction was right in 20 of 22 months. 20 of 22 fell inside an 80% range bu
 
 Three GitHub Actions workflows in `.github/workflows/` run the pipeline. Each does nothing until a repository variable switches it on (Settings > Secrets and variables > Actions > Variables).
 
-**Daily ingest** (`ingest.yml`) runs at 10 PM IST, when the day's reports are due, and at 6 AM IST, the retry for late reports. It can also be started by hand.
+**Daily ingest** (`ingest.yml`) is set for 10 PM IST, when the day's reports are due, and 6 AM IST, the retry for late reports. Two earlier runs, at 2:13 PM and 5:43 PM IST, save the day's mandi rows so far. It can also be started by hand.
 
-- **What it runs:** `retail`, `mandi` and `official`, then `check`. `official` is left out of the 6 AM run. At 10 PM it picks up MoSPI's 4 PM release on the same day.
+- **What it runs:** `retail`, `mandi` and `official`, then `check`. `official` runs only at 10 PM and when started by hand. At 10 PM it picks up MoSPI's 4 PM release on the same day.
 - **What it commits:** `pipeline-data/` and the raw store in `raw/`, as one commit by `github-actions[bot]`. A run with nothing new commits nothing.
-- **When a source fails:** the run still commits, so `health.json` records the source as late or down. Then the run is marked as failed in the Actions tab.
+- **When a source fails:** the run still commits, so `health.json` records the source as late or down. Then the run is marked as failed in the Actions tab. The mandi step stops after 35 minutes, so a slow data.gov.in can't keep the other sources from being committed.
+- **Why the earlier runs:** GitHub starts scheduled runs late. From 28 to 31 December 2026 the 10 PM run started between 3:49 and 6:14 AM, and the 6 AM run between 12:33 and 1:05 PM. By about 5 AM the mandi feed has dropped the day before, so a day read only by a late run can be lost. 28 and 30 December were lost this way, when data.gov.in was also slow, and were filled from its archive.
 - **To switch it on:** add the secret `DATA_GOV_IN_API_KEY` and set the variable `PIPELINE_INGEST` to `on`.
 
 **Nowcast** (`nowcast.yml`) runs at 9 AM IST on the 16th (`early`), the 1st (`month-end`) and the 10th (`final`). The day in IST picks the run. Started by hand, it asks for the run, and optionally the month.
@@ -248,13 +250,13 @@ Three GitHub Actions workflows in `.github/workflows/` run the pipeline. Each do
 - **Time limits:** 45 minutes for the ingest, 30 for a nowcast and 120 for the mandi history.
 - **The raw store has to be on GitHub before the ingest is switched on.** Each run adds to the saved rows in `raw/`, and the prices files are worked out from them. The ingest should then run only on GitHub, so that there is one copy of `raw/`.
 
-**Reaching the sources from GitHub:** tested on 21 December 2026 from a GitHub runner, which is outside India. All three answered. DoCA's report page took 73 seconds; the scraper waits up to 120 seconds a try, 3 times. data.gov.in's live feed and its archive took about 2 seconds, and MoSPI's MCP server 1 second.
+**Reaching the sources from GitHub:** tested on 21 December 2026 from a GitHub runner, which is outside India. All three answered. DoCA's report page took 73 seconds; the scraper waits up to 120 seconds a try, 3 times. data.gov.in's live feed and its archive took about 2 seconds, and MoSPI's MCP server 1 second. Since then data.gov.in has often stalled when called from GitHub: 3 of the first 7 ingest runs reached the 45-minute limit.
 
 ## Not settled yet
 
 - **Mandi names:** these come from one day's feed. Each `mandi` run names any that have no rows on the latest due day.
 - **One name per item:** 17 items had several names in the feed, often with prices far apart, such as whole tur (about ₹8,900 a quintal on 15 December) and tur dal (about ₹13,000). Each keeps the name the most markets reported that day, so the three pulses use the whole grain. Some were close: Mousambi (90 markets) over Orange (83), Bottle gourd (329) over Bitter gourd (317), and Dry Chillies over Chili Red (13 each). The counts come from one December day. Leafy vegetables are the one exception: they use Spinach, not Amaranthus, which more markets reported. The archive has no Amaranthus from 12 November 2025 on, while Spinach runs unbroken from 2014 (changed 21 December 2026).
-- **When the feed changes day:** the feed grows during the day. It isn't known yet when it switches to the next day, so it isn't known whether the 6 AM retry still sees the day before.
+- **When the feed changes day:** the feed grows during the day. On 30 December 2026 it still held the day before at 4:20 AM IST, and on 29 December it had moved on by 6:14 AM. So the 6 AM retry doesn't see the day before, even when it starts on time.
 - **When DoCA's report comes out:** the report for 15 December was already up at 7:55 PM. When it usually comes out isn't known yet.
 - **DoCA changes prices:** on the morning of 21 December, 12 of the 19 December prices (cereals, pulses and salt) and 1 of the 20 December prices differed from the evening before, by about 1% or less. The old prices weren't kept then. From 21 December they go to `raw/doca/revisions.csv`. How often this happens isn't known yet.
 - **DoCA rows not used:** the report also prices garlic and ginger (per 250 g), broken rice, and gram dal a second time as "Gram Dal(Bharat Dal Adjusted)". Gram dal uses the plain "Gram Dal" row. Garlic and ginger have no DoCA name in `items.csv`, so they have no retail feed.

@@ -32,6 +32,9 @@ KEY_NAME = "DATA_GOV_IN_API_KEY"
 PAGE_SIZE = 1000  # on 15 Dec 2026 the server cut off a page of 5,000 rows; 1,000 worked
 PAUSE = 1.0  # seconds between calls; about 30 calls in quick succession got "429 Too Many Requests"
 RATE_LIMIT_WAIT = 60  # seconds to wait after a 429
+TIMEOUT = 120  # seconds to wait for an answer
+FEED_TIMEOUT = 30  # the same for the daily feed, where an answer normally takes under 10 seconds
+FEED_BUDGET = 25 * 60  # seconds for one read of the daily feed: what was read by then is kept
 
 
 class DataGovError(Exception):
@@ -81,19 +84,19 @@ def api_key() -> str:
     return key
 
 
-def _page(key: str, commodity: str, offset: int, attempts: int = 4) -> dict:
+def _page(key: str, commodity: str, offset: int, attempts: int = 2) -> dict:
     return _get(key, RESOURCE_URL, {"offset": offset, "limit": PAGE_SIZE,
-                                    "filters[commodity.keyword]": commodity}, attempts)
+                                    "filters[commodity.keyword]": commodity}, attempts, FEED_TIMEOUT)
 
 
-def _get(key: str, url: str, params: dict, attempts: int = 4) -> dict:
+def _get(key: str, url: str, params: dict, attempts: int = 4, timeout: int = TIMEOUT) -> dict:
     """One call, after a pause. Retries on errors, and waits longer after a 429."""
     query = urllib.parse.urlencode({"api-key": key, "format": "json", **params})
     request = urllib.request.Request(f"{url}?{query}", headers={"User-Agent": USER_AGENT})
     for attempt in range(1, attempts + 1):
         time.sleep(PAUSE)
         try:
-            with urllib.request.urlopen(request, timeout=120) as r:
+            with urllib.request.urlopen(request, timeout=timeout) as r:
                 payload = json.loads(r.read().decode("utf-8"))
             if not isinstance(payload, dict) or not isinstance(payload.get("records"), list):
                 raise ValueError(f"unexpected answer: {str(payload)[:200]}")
@@ -182,22 +185,35 @@ def parse(records: list[dict]) -> Feed:
 
 
 def fetch(commodities: list[str]) -> Feed:
-    """Read the feed's rows for these commodity names. A commodity that can't be read is listed
-    in the result's failed; the others are still returned. Took 2.5 minutes for 59 names on 15 Dec 2026.
+    """Read the feed's rows for these commodity names. A commodity that can't be read is tried again
+    after the others, until FEED_BUDGET runs out, and is then listed in the result's failed; the
+    others are still returned. Took 2.5 minutes for 59 names on 15 Dec 2026.
     Raises DataGovError if none can be read."""
     key = api_key()
     records: list[dict] = []
     failed: dict[str, str] = {}
     paged: list[str] = []
-    for c in commodities:
-        try:
-            got, more = _read(key, c)
-        except DataGovError as e:
-            failed[c] = str(e)
-            continue
-        records += got
-        if more:
-            paged.append(c)
+    end = time.monotonic() + FEED_BUDGET
+    todo = list(commodities)
+    while todo and time.monotonic() < end:
+        again = []
+        for i, c in enumerate(todo):
+            if time.monotonic() >= end:
+                again += todo[i:]
+                break
+            try:
+                got, more = _read(key, c)
+            except DataGovError as e:
+                failed[c] = str(e)
+                again.append(c)
+                continue
+            failed.pop(c, None)
+            records += got
+            if more:
+                paged.append(c)
+        todo = again
+    for c in todo:
+        failed.setdefault(c, "not reached before the time ran out")
     if commodities and len(failed) == len(commodities):
         raise DataGovError(f"data.gov.in: no commodity could be read, such as {commodities[0]!r}: "
                            f"{failed[commodities[0]]}")

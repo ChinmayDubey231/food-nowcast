@@ -6,6 +6,10 @@ name: Daily ingest
 
 on:
   schedule:
+    # GitHub starts these 6 to 8 hours late (seen 28 to 31 Dec 2026), and the mandi feed drops the
+    # day at about 5 AM IST, so two earlier runs save the day's rows first.
+    - cron: "43 8 * * *" # 2:13 PM IST: the day's mandi rows so far
+    - cron: "13 12 * * *" # 5:43 PM IST: the same
     - cron: "30 16 * * *" # 10 PM IST: the day's reports, and MoSPI's figures
     - cron: "30 0 * * *" # 6 AM IST: the retry for late reports
   workflow_dispatch:
@@ -42,11 +46,12 @@ jobs:
       - name: Mandi prices (Agmarknet)
         id: mandi
         continue-on-error: true
+        timeout-minutes: 35 # so that the other sources are still committed
         run: python -B -m foodpulse mandi
 
       - name: Official figures (MoSPI)
         id: official
-        if: github.event.schedule != '30 0 * * *'
+        if: github.event_name != 'schedule' || github.event.schedule == '30 16 * * *'
         continue-on-error: true
         run: python -B -m foodpulse official
 
