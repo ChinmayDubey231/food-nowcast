@@ -130,8 +130,8 @@
     },
     {
       "date": "2026-12-31",
-      "retail_avg_rs": null,
-      "mandi_modal_median_rs_per_qtl": 16399,
+      "retail_avg_rs": 343.0,
+      "mandi_modal_median_rs_per_qtl": 16099,
       "arrivals_tonnes": null
     }
   ]
