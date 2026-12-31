@@ -33,6 +33,7 @@ SOURCE_NAME = "Agmarknet mandi prices"
 MANDI_FIELDS = ("mandi_modal_median_rs_per_qtl", "arrivals_tonnes")  # the feed has no arrivals
 SHORT_SHARE = 0.5  # fewer rows than half the usual: the day isn't used, and the job fails
 WEEKS_COMPARED = 4  # the usual row count: the median of the same weekday over the last 4 weeks
+ORDER_DAYS = 7  # the newest raw files looked at to decide which commodities to read first
 
 
 @dataclass
@@ -125,6 +126,19 @@ def save(feed_rows: list[datagov.Row], seen_at: str) -> dict[date, tuple[int, in
     return saved
 
 
+def reading_order(wanted: list[str]) -> list[str]:
+    """The commodity names in the order to read them: those with no recent rows first, then those
+    whose newest saved row is oldest. A run that is short of time doesn't reach the last ones, so
+    the next run starts with them."""
+    newest: dict[str, str] = {}
+    for path in sorted(RAW_DIR.glob("*.csv.gz"))[-ORDER_DAYS:]:
+        with gzip.open(path, "rt", encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r["ingested_at"] > newest.get(r["commodity"], ""):  # all +05:30
+                    newest[r["commodity"]] = r["ingested_at"]
+    return sorted(wanted, key=lambda n: newest.get(n, ""))
+
+
 def summarise(day: date, names_to_slug: dict[str, str]) -> Day | None:
     """Row and market counts, and each item's median modal price, for one day's raw file. Only
     rows for items.csv's current mandi names count; a file can hold rows for names since dropped.
@@ -207,7 +221,7 @@ def run(rows: list[dict], now: datetime | None = None, fetch=datagov.fetch) -> R
     now is the time the rows were in hand: by default, when the fetch ends."""
     names_to_slug = slug_by_name(rows)
     try:
-        feed, error = fetch(list(names_to_slug)), None
+        feed, error = fetch(reading_order(list(names_to_slug))), None
     except datagov.DataGovError as e:
         feed, error = None, str(e)
     now = (now or datetime.now(IST)).astimezone(IST).replace(microsecond=0)
