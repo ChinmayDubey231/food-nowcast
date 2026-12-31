@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "last_ingest_at": "2026-12-31T19:36:03+05:30",
+  "last_ingest_at": "2026-12-31T20:01:46+05:30",
   "sources": [
     {
       "id": "agmarknet",
       "name": "Agmarknet mandi prices",
       "status": "up",
-      "last_checked_at": "2026-12-31T19:36:03+05:30",
-      "last_success_at": "2026-12-31T19:36:03+05:30",
+      "last_checked_at": "2026-12-31T20:01:46+05:30",
+      "last_success_at": "2026-12-31T20:01:46+05:30",
       "note": null,
       "days": [
         {
