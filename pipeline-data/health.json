@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "last_ingest_at": "2026-12-31T19:31:55+05:30",
+  "last_ingest_at": "2026-12-31T19:36:03+05:30",
   "sources": [
     {
       "id": "agmarknet",
       "name": "Agmarknet mandi prices",
-      "status": "late",
-      "last_checked_at": "2026-12-31T19:31:55+05:30",
-      "last_success_at": "2026-12-31T19:31:55+05:30",
-      "note": "Couldn't read 44 of 59 commodities at 7:31 PM. No report for 30 Dec.",
+      "status": "up",
+      "last_checked_at": "2026-12-31T19:36:03+05:30",
+      "last_success_at": "2026-12-31T19:36:03+05:30",
+      "note": null,
       "days": [
         {
           "date": "2026-12-15",
@@ -16,11 +16,11 @@
         },
         {
           "date": "2026-12-16",
-          "status": "missing"
+          "status": "partial"
         },
         {
           "date": "2026-12-17",
-          "status": "missing"
+          "status": "partial"
         },
         {
           "date": "2026-12-18",
@@ -64,7 +64,7 @@
         },
         {
           "date": "2026-12-28",
-          "status": "missing"
+          "status": "partial"
         },
         {
           "date": "2026-12-29",
@@ -72,7 +72,7 @@
         },
         {
           "date": "2026-12-30",
-          "status": "missing"
+          "status": "partial"
         }
       ]
     },
@@ -162,9 +162,9 @@
     {
       "date": "2026-12-30",
       "source": "agmarknet",
-      "status": "missing",
-      "resolved_on": null,
-      "note": "No prices were read for this day."
+      "status": "filled",
+      "resolved_on": "2026-12-31",
+      "note": "Prices weren't read on time. They were added later and kept their real ingest time."
     },
     {
       "date": "2026-12-28",
@@ -176,9 +176,9 @@
     {
       "date": "2026-12-28",
       "source": "agmarknet",
-      "status": "missing",
-      "resolved_on": null,
-      "note": "No prices were read for this day."
+      "status": "filled",
+      "resolved_on": "2026-12-31",
+      "note": "Prices weren't read on time. They were added later and kept their real ingest time."
     },
     {
       "date": "2026-12-17",
@@ -190,9 +190,9 @@
     {
       "date": "2026-12-17",
       "source": "agmarknet",
-      "status": "missing",
-      "resolved_on": null,
-      "note": "No prices were read for this day."
+      "status": "filled",
+      "resolved_on": "2026-12-31",
+      "note": "Prices weren't read on time. They were added later and kept their real ingest time."
     },
     {
       "date": "2026-12-16",
@@ -204,9 +204,9 @@
     {
       "date": "2026-12-16",
       "source": "agmarknet",
-      "status": "missing",
-      "resolved_on": null,
-      "note": "No prices were read for this day."
+      "status": "filled",
+      "resolved_on": "2026-12-31",
+      "note": "Prices weren't read on time. They were added later and kept their real ingest time."
     }
   ]
 }
