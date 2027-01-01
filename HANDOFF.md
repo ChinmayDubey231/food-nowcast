@@ -48,7 +48,7 @@ Also served: `sitemap.xml`, `robots.txt`, favicon and app icons, the web manifes
 - **Build:** `npm run lint` and `npm run build` pass.
 
 **Deployment (Step 11, 1 Jan 2027):** the site is live at [food-nowcast.vercel.app](https://food-nowcast.vercel.app), on Vercel's free Hobby plan.
-- **Public site:** Vercel is linked to the GitHub repo, so a push to `main` should rebuild it. This hasn't been seen yet for the pipeline's own commits. It shows sample data, because `FOODPULSE_DATA` is not set for Production.
+- **Public site:** Vercel is linked to the GitHub repo, so a push to `main` rebuilds it, and so do the pipeline's own commits (checked 1 Jan 2027). It shows sample data, because `FOODPULSE_DATA` is not set for Production.
 - **Preview builds:** they show the real data with the practice nowcasts (`FOODPULSE_DATA=pipeline`, `FOODPULSE_NOWCASTS_DIR=pipeline/practice`). Opening one needs a login to the project's Vercel account.
 - **Site address:** `NEXT_PUBLIC_SITE_URL` is set for both.
 - **Web Analytics:** it's turned on in Vercel. The `<Analytics />` component in `src/app/layout.tsx` sends the visits.
