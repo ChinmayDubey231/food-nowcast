@@ -28,6 +28,9 @@ function priceWords(feeds: ItemData["feeds"]): string {
   return [feeds.retail && "retail", feeds.mandi && "mandi"].filter(Boolean).join(" and ");
 }
 
+// Any other item is a 404: the data files are only there during the build.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return pageItems().map(({ slug }) => ({ item: slug }));
 }
