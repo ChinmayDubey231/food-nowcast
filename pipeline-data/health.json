@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "last_ingest_at": "2027-01-01T23:29:41+05:30",
+  "last_ingest_at": "2027-01-02T01:21:22+05:30",
   "sources": [
     {
       "id": "agmarknet",
       "name": "Agmarknet mandi prices",
       "status": "up",
-      "last_checked_at": "2027-01-01T23:29:41+05:30",
-      "last_success_at": "2027-01-01T23:29:41+05:30",
+      "last_checked_at": "2027-01-02T01:21:22+05:30",
+      "last_success_at": "2027-01-02T01:21:22+05:30",
       "note": null,
       "days": [
         {
@@ -88,8 +88,8 @@
       "id": "doca-retail",
       "name": "DoCA retail prices",
       "status": "up",
-      "last_checked_at": "2027-01-01T23:10:21+05:30",
-      "last_success_at": "2027-01-01T23:10:21+05:30",
+      "last_checked_at": "2027-01-02T01:18:01+05:30",
+      "last_success_at": "2027-01-02T01:18:01+05:30",
       "note": null,
       "days": [
         {
