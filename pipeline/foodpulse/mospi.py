@@ -80,7 +80,14 @@ def food_indices(item_codes: list[str], last_year: int) -> dict[str, MonthIndice
     months: dict[str, MonthIndices] = {}
     items: dict[str, dict[str, float]] = {}
     for year in range(FIRST_YEAR, last_year + 1):
-        for r in cpi_rows(year):
+        try:
+            rows = cpi_rows(year)
+        except MospiError as e:
+            # Until the year's first release, MoSPI rejects the year instead of sending no rows.
+            if year == last_year > FIRST_YEAR and "Invalid filter value" in str(e) and f"year={year}" in str(e):
+                continue
+            raise
+        for r in rows:
             month = f"{r['year']}-{MONTHS.index(r['month']) + 1:02d}"
             code = r.get("code")
             if code == FOOD_CODE:
