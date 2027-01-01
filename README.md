@@ -61,4 +61,3 @@ npx shadcn@latest add dialog
 - Switch the site to the pipeline's output for the first live nowcast on 16 Jan 2027. The pages already read `pipeline-data/` when the site is built with `FOODPULSE_DATA=pipeline`. The code is in `src/lib/pipeline/` and the file format is in [PIPELINE-DATA.md](PIPELINE-DATA.md). Without it, every page reads the sample data in `src/data/`, which has only the Tomato item page. With pipeline data every item with a price feed gets a page, 72 of them now.
 - The range tabs (6M / 12M / All, 30D / 60D / 1Y, 24 hours / 7 days / 30 days) and the Month and Item selects don't change anything yet. Wire them once real data is in.
 - Method's "On this page" list isn't linked yet. Add `id`s to the sections and turn the list into links.
-- Set `NEXT_PUBLIC_SITE_URL` on Vercel once the address is final (used for the sitemap and OG tags).

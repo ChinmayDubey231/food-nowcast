@@ -47,16 +47,19 @@ Also served: `sitemap.xml`, `robots.txt`, favicon and app icons, the web manifes
   - **Open issue:** Home has two `<h1>` elements, one for phones and one for desktop. Only one shows at a time, but crawlers see both.
 - **Build:** `npm run lint` and `npm run build` pass.
 
-**Not done yet:** deployment (Step 11) was skipped for now. The site is not live, `NEXT_PUBLIC_SITE_URL` is not set, and Vercel Web Analytics is not on.
+**Deployment (Step 11, 1 Jan 2027):** the site is live at [food-nowcast.vercel.app](https://food-nowcast.vercel.app), on Vercel's free Hobby plan.
+- **Public site:** Vercel is linked to the GitHub repo, so a push to `main` should rebuild it. This hasn't been seen yet for the pipeline's own commits. It shows sample data, because `FOODPULSE_DATA` is not set for Production.
+- **Preview builds:** they show the real data with the practice nowcasts (`FOODPULSE_DATA=pipeline`, `FOODPULSE_NOWCASTS_DIR=pipeline/practice`). Opening one needs a login to the project's Vercel account.
+- **Site address:** `NEXT_PUBLIC_SITE_URL` is set for both.
+- **Web Analytics:** it's turned on in Vercel. The `<Analytics />` component in `src/app/layout.tsx` sends the visits.
 
 ## Still to do
 
-These four items are copied from README.md:
+These three items are copied from README.md:
 
 1. Switch the site to the pipeline's output for the first live nowcast on 16 Jan 2027. The pages already read `pipeline-data/` when the site is built with `FOODPULSE_DATA=pipeline`. The code is in `src/lib/pipeline/` and the file format is in [PIPELINE-DATA.md](PIPELINE-DATA.md). Without it, every page reads the sample data in `src/data/`, which has only the Tomato item page. With pipeline data every item with a price feed gets a page, 72 of them now.
 2. The range tabs (6M / 12M / All, 30D / 60D / 1Y, 24 hours / 7 days / 30 days) and the Month and Item selects don't do anything yet. Wire them up once real data is in.
 3. The "On this page" list on the Method page isn't linked yet. Add `id`s to the sections and turn the list into links.
-4. Set `NEXT_PUBLIC_SITE_URL` on Vercel once the address is final. It's used for the sitemap and OG tags.
 
 ## Adding Microsoft Clarity or Hotjar
 
