@@ -20,6 +20,7 @@ permissions:
 concurrency:
   group: pipeline # one pipeline workflow at a time, so pushes don't collide
   cancel-in-progress: false
+  queue: max # every waiting run gets its turn; by default a newer one cancels it
 
 jobs:
   ingest:

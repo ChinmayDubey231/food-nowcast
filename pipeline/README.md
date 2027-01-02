@@ -246,7 +246,7 @@ Three GitHub Actions workflows in `.github/workflows/` run the pipeline. Each do
 
 **All three workflows:**
 
-- **One at a time:** they share a concurrency group, so a nowcast never pushes while an ingest does. Each pulls before it pushes.
+- **One at a time:** they share a concurrency group, so a nowcast never pushes while an ingest does. Runs that have to wait queue up (`queue: max`); by default GitHub would cancel a waiting run when a newer one arrives. Each pulls before it pushes.
 - **Time limits:** 45 minutes for the ingest, 30 for a nowcast and 120 for the mandi history.
 - **The raw store has to be on GitHub before the ingest is switched on.** Each run adds to the saved rows in `raw/`, and the prices files are worked out from them. The ingest should then run only on GitHub, so that there is one copy of `raw/`.
 
