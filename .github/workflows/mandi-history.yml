@@ -30,6 +30,8 @@ jobs:
       DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # as it is when the run starts; by default, as it was when the run was queued
 
       - uses: actions/setup-python@v5
         with:

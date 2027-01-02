@@ -42,6 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main # as it is when the run starts; by default, as it was when the run was queued
           fetch-depth: 0 # the ledger needs the full history
 
       - uses: actions/setup-python@v5
