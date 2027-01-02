@@ -66,7 +66,7 @@ export function SiteFooter() {
           FoodPulse is an independent estimate, not an official statistic, and is not affiliated with MoSPI or the
           Government of India. Official CPI figures are published by MoSPI.
         </p>
-        <p className="text-caption text-[#94ab9b]">© 2026 {site.author}</p>
+        <p className="text-caption text-[#94ab9b]">© {new Date().getFullYear()} {site.author}</p>
       </div>
     </footer>
   );
