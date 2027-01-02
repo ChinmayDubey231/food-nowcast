@@ -123,7 +123,8 @@ function live(data: PipelineData, now: Time): { rows: LiveRow[]; scored: Scored[
       const n = monthRuns.get(run);
       if (n) return pct(n.food.mom_pct);
       const due = dueAt(month, run);
-      return now < due ? `due ${shortDay(due)}` : "not run";
+      // GitHub can start a run hours late, so it counts as missed only from the next day.
+      return now.slice(0, 10) <= due.slice(0, 10) ? `due ${shortDay(due)}` : "not run";
     };
     const off = official.get(month);
     const headline = monthRuns.get(SCORED_RUN);
