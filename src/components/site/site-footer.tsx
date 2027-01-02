@@ -13,7 +13,7 @@ const dataLinks = [
 
 const projectLinks = [
   { label: "Source code on GitHub", href: site.githubUrl },
-  { label: "Every nowcast, in Git", href: `${site.githubUrl}/tree/main/data` },
+  { label: "Every nowcast, in Git", href: `${site.githubUrl}/tree/main/pipeline-data` },
 ];
 
 const linkClass = "text-body text-[#b9cbbe] transition-colors hover:text-white";
